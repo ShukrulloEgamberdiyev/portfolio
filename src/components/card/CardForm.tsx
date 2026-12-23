@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../../data/site';
 import { CARD_OPT, cardForm as F } from '../../content/card';
+import '../../lib/crmMirror';
 import { DeliveryError } from '../../lib/applicationTransport';
 import { EMPTY_CARD, buildCardPayload, newCardSubmissionId, submitCard, type CardData } from '../../lib/submitCard';
 import { formatPhone, phoneDigits, phoneError } from '../../lib/phone';

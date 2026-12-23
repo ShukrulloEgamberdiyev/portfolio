@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { Option } from '../i18n/types';
 import { CONTACT, SECTION_IDS } from '../data/site';
+import '../lib/crmMirror';
 import { DeliveryError } from '../lib/applicationTransport';
 import { isContact, newSiteSubmissionId, submitApplication } from '../lib/submit';
 import { Button } from '../ui/Button';

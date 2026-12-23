@@ -21,6 +21,12 @@ export class DeliveryError extends Error {
   }
 }
 
+type Attempt = (payload: Record<string, string>) => void;
+let attemptListener: Attempt | null = null;
+/** One listener for applications the visitor really sent: accepted, or lost on the way (not ones refused as invalid). */
+export function onApplicationAttempt(fn: Attempt | null) { attemptListener = fn; }
+const LOST: DeliveryError['code'][] = ['timeout', 'network', 'http', 'bad_response'];
+
 /**
  * Success is returned only after the receiver explicitly accepts the application.
  * The time limit covers the whole exchange — request, response headers AND reading/parsing the body —
@@ -72,7 +78,12 @@ export async function deliverApplication(endpoint: string | undefined, payload: 
   try {
     const attempt = exchange();
     attempt.catch(() => { /* a late failure after a timeout is irrelevant */ });
-    return await Promise.race([attempt, timedOut]);
+    const result = await Promise.race([attempt, timedOut]);
+    attemptListener?.(payload);
+    return result;
+  } catch (error) {
+    if (error instanceof DeliveryError && LOST.includes(error.code)) attemptListener?.(payload);
+    throw error;
   } finally {
     clearTimeout(timer);
   }

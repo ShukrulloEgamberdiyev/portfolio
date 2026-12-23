@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../../data/site';
 import { IC_FORM_ID, OPT, form as F } from '../../content/ishlab';
+import '../../lib/crmMirror';
 import { DeliveryError } from '../../lib/applicationTransport';
 import { icFingerprint } from '../../lib/leadFingerprint';
 import { buildIshlabPayload, isIcSubmissionId, newIcSubmissionId, submitIshlab, trackIcLeadOnce, type IcData } from '../../lib/submitIshlab';

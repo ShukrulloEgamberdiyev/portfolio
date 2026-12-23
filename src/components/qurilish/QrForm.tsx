@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { CONTACT } from '../../data/site';
 import { OPT, QR_FORM_ID, REGIONS, form as F } from '../../content/qurilish';
+import '../../lib/crmMirror';
 import { DeliveryError } from '../../lib/applicationTransport';
 import { formatPhone, phoneDigits, phoneError } from '../../lib/phone';
 import { buildQurilishPayload, isQrSubmissionId, newQrSubmissionId, qrFingerprint, submitQurilish, trackQrLeadOnce, type QrData } from '../../lib/submitQurilish';
