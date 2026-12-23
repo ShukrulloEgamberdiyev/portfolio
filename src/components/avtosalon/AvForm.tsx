@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { CONTACT } from '../../data/site';
 import { AV_FORM_ID, OPT, REGIONS, form as F } from '../../content/avtosalon';
+import '../../lib/crmMirror';
 import { DeliveryError } from '../../lib/applicationTransport';
 import { formatPhone, phoneDigits, phoneError } from '../../lib/phone';
 import { avFingerprint, buildAvtosalonPayload, isSubmissionId, newSubmissionId, submitAvtosalon, trackLeadOnce, type AvData } from '../../lib/submitAvtosalon';
