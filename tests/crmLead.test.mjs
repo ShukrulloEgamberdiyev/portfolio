@@ -72,15 +72,54 @@ test('browser queue: kept while the CRM is down, sent once it answers, corrected
   assert.equal(m.readOutbox(Date.now() + 8 * 86_400_000).length, 0);
 });
 
-test('the transport reports accepted and lost applications, never ones refused as invalid', async () => {
+test('the transport reports every attempt before it is sent, and whether it was refused as invalid', async () => {
   const t = await import(await js('../src/lib/applicationTransport.ts', (s) => `${s}\n// observer`));
   const seen = [];
-  t.onApplicationAttempt((p) => seen.push(p.submissionId));
-  globalThis.fetch = async () => Response.json({ ok: true });
-  await t.deliverApplication('https://x.test', { submissionId: 'ok' });
-  globalThis.fetch = async () => Response.json({ ok: false, error: 'phone' });
-  await assert.rejects(t.deliverApplication('https://x.test', { submissionId: 'invalid' }));
-  globalThis.fetch = async () => { throw new TypeError('offline'); };
-  await assert.rejects(t.deliverApplication('https://x.test', { submissionId: 'lost' }));
-  assert.deepEqual(seen, ['ok', 'lost']);
+  t.onApplicationAttempt((p, phase) => seen.push(`${p.submissionId}:${phase}`));
+  const answers = { ok: () => Response.json({ ok: true }), invalid: () => Response.json({ ok: false, error: 'invalid', field: 'phone' }), busy: () => Response.json({ ok: false, error: 'busy' }), storage: () => Response.json({ ok: false, error: 'storage_failed' }), lost: () => { throw new TypeError('offline'); } };
+  for (const [id, answer] of Object.entries(answers)) {
+    globalThis.fetch = async () => { assert.equal(seen.at(-1), `${id}:started`); return answer(); };
+    await t.deliverApplication('https://x.test', { submissionId: id }).catch(() => undefined);
+  }
+  assert.deepEqual(seen.filter((x) => !x.endsWith('started')), ['ok:sent', 'invalid:refused', 'busy:sent', 'storage:sent', 'lost:sent']);
+});
+
+test('CRM outbox: kept while Sheets is asked, dropped when refused, sent even without browser storage', async () => {
+  const transport = await js('../src/lib/applicationTransport.ts');
+  const m = await import(await js('../src/lib/crmMirror.ts', (s) => `${s.replace("'./applicationTransport'", JSON.stringify(transport))}\n// phases`));
+  const sent = [];
+  let ok = true;
+  globalThis.fetch = async (_u, init) => { sent.push(JSON.parse(init.body).name); return Response.json({}, { status: ok ? 200 : 502 }); };
+  m.mirrorToCrm({ submissionId: 'P', name: 'kutmoqda' }, 'started');
+  await m.flushOutbox();
+  assert.deepEqual(sent, []); // Sheets has not answered yet
+  assert.equal(m.readOutbox().length, 1);
+  const now = Date.now;
+  Date.now = () => now() + 61_000; // the page was closed; the visitor came back later
+  await m.flushOutbox();
+  Date.now = now;
+  assert.deepEqual(sent, ['kutmoqda']);
+  assert.equal(m.readOutbox().length, 0);
+  m.mirrorToCrm({ submissionId: 'R', name: 'xato' }, 'started');
+  m.mirrorToCrm({ submissionId: 'R', name: 'xato' }, 'refused');
+  assert.equal(m.readOutbox().length, 0);
+  // a refused correction does not lose the first version that still waits
+  ok = false;
+  m.mirrorToCrm({ submissionId: 'C', name: 'birinchi' });
+  await new Promise((r) => setTimeout(r, 20));
+  m.mirrorToCrm({ submissionId: 'C', name: 'ikkinchi' }, 'started');
+  m.mirrorToCrm({ submissionId: 'C', name: 'ikkinchi' }, 'refused');
+  assert.deepEqual(m.readOutbox().map((x) => x.payload.name), ['birinchi']);
+  ok = true;
+  await m.flushOutbox();
+  sent.length = 0;
+  const storage = globalThis.localStorage;
+  const blocked = () => { throw new Error('blocked'); };
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: blocked, setItem: blocked, removeItem: blocked } });
+  m.mirrorToCrm({ submissionId: 'S', name: 'xotirasiz' }, 'started');
+  m.mirrorToCrm({ submissionId: 'S', name: 'xotirasiz' }, 'sent');
+  await new Promise((r) => setTimeout(r, 20));
+  assert.deepEqual(sent, ['xotirasiz']);
+  assert.equal(m.readOutbox().length, 0);
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
 });

@@ -21,11 +21,15 @@ export class DeliveryError extends Error {
   }
 }
 
-type Attempt = (payload: Record<string, string>) => void;
+/** started = about to be sent; sent = accepted, or lost on the way; refused = the receiver said it is not a valid application. */
+export type AttemptPhase = 'started' | 'sent' | 'refused';
+type Attempt = (payload: Record<string, string>, phase: AttemptPhase) => void;
 let attemptListener: Attempt | null = null;
-/** One listener for applications the visitor really sent: accepted, or lost on the way (not ones refused as invalid). */
+/** One listener for applications the visitor sends. It hears of each one BEFORE the request, so a closed page loses nothing. */
 export function onApplicationAttempt(fn: Attempt | null) { attemptListener = fn; }
 const LOST: DeliveryError['code'][] = ['timeout', 'network', 'http', 'bad_response'];
+/** Refusals that say nothing about the application: the receiver itself could not store it. */
+const OUTAGE = ['busy', 'storage_failed'];
 
 /**
  * Success is returned only after the receiver explicitly accepts the application.
@@ -76,13 +80,15 @@ export async function deliverApplication(endpoint: string | undefined, payload: 
   };
 
   try {
+    attemptListener?.(payload, 'started');
     const attempt = exchange();
     attempt.catch(() => { /* a late failure after a timeout is irrelevant */ });
     const result = await Promise.race([attempt, timedOut]);
-    attemptListener?.(payload);
+    attemptListener?.(payload, 'sent');
     return result;
   } catch (error) {
-    if (error instanceof DeliveryError && LOST.includes(error.code)) attemptListener?.(payload);
+    const refused = error instanceof DeliveryError && !LOST.includes(error.code) && !OUTAGE.includes(error.detail);
+    attemptListener?.(payload, refused ? 'refused' : 'sent');
     throw error;
   } finally {
     clearTimeout(timer);
