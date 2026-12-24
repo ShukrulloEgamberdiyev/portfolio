@@ -28,22 +28,25 @@ export type Dict = {
   why: { label: string; title: Line[]; intro: string; fragmentedLabel: string; fragmented: string[]; fragmentedResult: string; fazoLabel: string; pillars: string[]; fazoResult: string; closing: string[] };
   process: { label: string; title: Line[]; phases: { name: string; desc: string }[] };
   insights: { label: string; title: Line[]; items: { tag: string; title: string }[]; cta: string; readTime: string };
-  engagement: { label: string; title: Line[]; text: string; startsFrom: string; per: string; notJust: string; cta: string; qualifier: string; fitLabel: string; fit: string[]; notFitLabel: string; notFit: string[] };
+  /** The three services. Order and ids follow SERVICES in data/site.ts; prices live there, never in the copy. */
+  services: {
+    label: string; title: Line[]; intro: string;
+    from: string; perMonth: string; includes: string; region: string; choose: string; chosen: string; cta: string; priceNote: string;
+    items: { name: string; short: string; includes: string[]; region: string; note?: string }[];
+    unsure: { name: string; short: string };
+  };
   apply: {
     label: string; title: Line[]; intro: string;
     stepNames: string[];
-    name: string; company: string; website: string; websitePh: string;
+    service: string; priceHere: string; priceFit: string; priceFits: Option[]; priceTooHigh: string; priceSwitch: string;
     industry: string; industries: Option[];
-    revenue: string; revenues: Option[];
-    spend: string; spends: Option[];
-    budget: string; budgetHint: string; budgets: Option[];
-    problem: string; problems: Option[]; problemDetail: string;
-    objective: string; objectives: Option[];
-    decision: string; decisions: Option[];
-    contact: string; contactPh: string; contactHint: string;
-    next: string; back: string; submit: string; sending: string; required: string; stepOf: string;
+    region: string; regionPick: string; regionOther: string; regionOnly: string; regionSwitch: string; regions: string[];
+    name: string; phone: string; phoneHint: string;
+    contactTime: string; contactTimes: Option[];
+    next: string; back: string; submit: string; sending: string; required: string; stepOf: string; optional: string;
     successTitle: string; successText: string; successCta: string; error: string;
-    retry: string; fieldName: string; fieldCompany: string; fieldChoice: string; fieldContact: string; errorNetwork: string; errorBusy: string;
+    retry: string; fieldName: string; fieldPhone: string; fieldChoice: string; fieldRegion: string; errorNetwork: string; errorBusy: string;
+    privacy: string; privacyLink: string; direct: string;
   };
   final: { title: Line[]; sub: string; cta: string; telegram: string; labels: { instagram: string; telegram: string; phone: string; location: string; web: string }; location: string };
   footer: { tagline: string; navLabel: string; socialLabel: string; legalLabel: string; privacy: string; contact: string; rights: string; location: string; top: string };
