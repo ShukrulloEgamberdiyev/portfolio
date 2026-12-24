@@ -83,6 +83,15 @@ test('CRM and Google both down: stored, retried by the server alone, delivered o
   clock += 7 * 3600_000; const n = calls.length; await job(); assert.equal(calls.length, n);
 });
 
+test('the very first applications arrive together on an empty database: each is stored, none falls back', async () => {
+  for (let i = 0; i < 5; i++) {
+    await db.query('drop table if exists site_lead_queue');
+    const kept = await Promise.all(Array.from({ length: 12 }, (_, k) => store().put(app(), `c${k}`)));
+    assert.ok(kept.every((k) => k.fresh));
+    assert.equal(Number((await db.query('select count(*)::int n from site_lead_queue')).rows[0].n), 12);
+  }
+});
+
 test('undelivered applications are never cleaned, delivered ones leave after 30 days', async () => {
   crm = 'down'; sheet = 'down';
   const stuck = app(); await send(stuck); await settle();

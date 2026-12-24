@@ -28,6 +28,9 @@ create table if not exists site_lead_queue (
 create index if not exists site_lead_queue_due on site_lead_queue (next_at) where status = 'pending';
 create index if not exists site_lead_queue_client on site_lead_queue (client, received_at);`;
 
+/** Bitta buyruq va bitta qulf: birinchi arizalar bir vaqtda kelsa, jadvalni bittasi yaratadi, qolganlari kutadi. */
+const CREATE = `do $$ begin perform pg_advisory_xact_lock(5820911); ${SCHEMA} end $$`;
+
 export type Row = { submission_id: string; payload: Flat; revision: number; sheet_revision: number; attempts: number; lease: string; client: string | null };
 export type Stored = { revision: number; fingerprint: string | null; status: 'pending' | 'done'; fresh: boolean; changed: boolean };
 
@@ -48,7 +51,7 @@ export class LeadStore {
       return (await this.db.query(text, params)).rows;
     } catch (e) {
       if ((e as { code?: string }).code !== '42P01') throw e; // jadval hali yo‘q
-      for (const part of SCHEMA.split(';').filter((x) => x.trim())) await this.db.query(part).catch((x) => { if (!['23505', '42P07'].includes((x as { code?: string }).code ?? '')) throw x; });
+      await this.db.query(CREATE);
       return (await this.db.query(text, params)).rows;
     }
   }
