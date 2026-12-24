@@ -14,7 +14,7 @@ import heroMidWebp from '../assets/qurilish/hero-960.webp';
 /** No site navigation on this ad landing: one compact brand line, one goal (registration). */
 function Brand({ className = '' }: { className?: string }) {
   return (
-    <p className={`flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-bone/85 ${className}`}>
+    <p className={`flex items-center gap-2.5 font-mono text-[12.5px] font-medium uppercase tracking-[0.06em] text-bone/85 ${className}`}>
       <img src={mark} alt="" aria-hidden className="h-[18px] w-auto" />
       <span>FAZO Digital <span className="text-violet">·</span> {hero.label}</span>
     </p>
@@ -77,7 +77,7 @@ function Hero() {
           <dl {...up(0.12)} className="rise mt-4 divide-y divide-line-strong border border-line-strong bg-surface-1/70 sm:mt-6">
             {hero.system.map((it) => (
               <div key={it.k} className="flex items-baseline gap-3 px-3.5 py-2.5 sm:px-5 sm:py-3.5">
-                <dt className="w-[92px] shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-violet sm:w-[120px] sm:text-[11px]">{it.k}</dt>
+                <dt className="w-[92px] shrink-0 font-mono text-[12.5px] uppercase tracking-[0.06em] text-violet sm:w-[120px] sm:text-[12.5px]">{it.k}</dt>
                 <dd className="text-[0.95rem] font-semibold leading-snug text-bone sm:text-[1.05rem]">{it.v}</dd>
               </div>
             ))}
@@ -153,7 +153,7 @@ function SystemOffer() {
         <Reveal delay={0.1} className="mt-10 sm:mt-14">
           <div aria-label="Hamkorlik" className="flex flex-col gap-5 border border-line-strong bg-surface-1/80 p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mist">{offer.label}</p>
+              <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist">{offer.label}</p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="tabular text-[2.2rem] font-bold leading-none tracking-[-0.04em] text-bone sm:text-[2.8rem]">{offer.price}</span>
                 <span className="font-mono text-[13px] uppercase tracking-[0.1em] text-mist">{offer.per}</span>
@@ -225,7 +225,7 @@ function StickyCta() {
 function MiniFooter() {
   return (
     <footer className="border-t border-line pb-28 pt-8 md:pb-8">
-      <div className="shell flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ash">
+      <div className="shell flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash">
         <span>FAZO Digital © 2026</span>
         <a href="/privacy" target="_blank" rel="noopener" className="tap transition-colors hover:text-bone">Maxfiylik siyosati</a>
       </div>

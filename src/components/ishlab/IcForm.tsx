@@ -188,7 +188,7 @@ export function IcForm() {
           </div>
 
           <div className="border-b border-line px-5 pb-6 pt-8 sm:px-10 sm:pt-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist"><span className="text-forge">●</span> Ariza · 1–2 daqiqa</p>
+            <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist"><span className="text-forge">●</span> Ariza · 1–2 daqiqa</p>
             <h3 id="ic-form-heading" data-focus-target tabIndex={-1} className="mt-4 outline-none text-[1.5rem] font-bold leading-[1.1] tracking-[-0.025em] text-bone sm:text-[1.85rem]">{F.title}</h3>
           </div>
 

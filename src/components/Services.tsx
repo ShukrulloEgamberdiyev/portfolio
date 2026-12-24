@@ -53,7 +53,7 @@ export function Services() {
                     {it.includes.map((g) => <li key={g} className="flex gap-3 leading-snug text-bone/90"><span aria-hidden className="text-violet">+</span>{g}</li>)}
                   </ul>
                   <p className="mt-5 text-mist">{s.region}: <span className="text-bone">{it.region}</span></p>
-                  <div className="mt-6"><Button to={`/apply?xizmat=${x.id}`} magnetic={false} className="w-full sm:w-auto">{s.cta}</Button></div>
+                  <div className="mt-6"><Button to={`/apply?xizmat=${x.id}`} className="w-full sm:w-auto">{s.cta}</Button></div>
                 </div>
               </div>
             );

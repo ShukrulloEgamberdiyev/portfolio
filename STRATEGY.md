@@ -1,3 +1,5 @@
+> **2026-12-24 dan bu hujjat qisman eskirgan:** $2,500 yagona minimum o‘rniga uch xizmat narxi ishlaydi, Fazilat Estate “1–3 kun” raqami tasdiqlanmagani uchun saytdan olingan. Amaldagi qoidalar: README → “Narxlar va natijalar”.
+
 # FAZO Digital — Website Strategy
 
 ## 1. Positioning analysis

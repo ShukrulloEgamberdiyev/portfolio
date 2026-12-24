@@ -20,6 +20,9 @@ export const SERVICES = [
 export type ServiceId = (typeof SERVICES)[number]['id'] | 'unsure';
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
+/** Confirmed by the owner: furniture manufacturer (anonymous), 15–28 August 2026. The same figures as on /ishlab-chiqarish. */
+export const PROOF = { spend: 902, customers: 190, items: 404 };
+
 export const STATS = { campaigns: 200, clients: 50, brands: 19 };
 
 /** Replace `logo` with an imported monochrome SVG when brand files are available. */

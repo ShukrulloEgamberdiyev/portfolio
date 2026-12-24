@@ -61,7 +61,7 @@ export function IcCta({ children, location, to = IC_FORM_ID, variant = 'solid', 
 /** Small mono "→" chain, used for flows (Kreativ → Reklama → …). Wraps cleanly on narrow screens. */
 export function Chain({ items, accent = 'text-forge', className = '' }: { items: string[]; accent?: string; className?: string }) {
   return (
-    <ol className={`flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] ${className}`}>
+    <ol className={`flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[12.5px] uppercase tracking-[0.06em] ${className}`}>
       {items.map((it, i) => (
         <li key={it} className="flex items-center gap-2">
           <span className="whitespace-nowrap border border-line-strong bg-ink/60 px-2.5 py-1.5 text-bone">{it}</span>

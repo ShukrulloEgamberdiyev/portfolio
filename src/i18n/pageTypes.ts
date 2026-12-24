@@ -5,7 +5,7 @@ export type PageDict = {
   work: { title: string; intro: string; featured: string; other: string; otherNote: string };
   caseDetail: {
     back: string; industry: string; challenge: string; approach: string; work: string; result: string;
-    systemUsed: string; mediaNote: string; next: string; disclaimer: string;
+    systemUsed: string; mediaNote: string; next: string; disclaimer: string; proofLink: string;
     approaches: Record<string, string>;
   };
   expertise: { title: string; intro: string; open: string };

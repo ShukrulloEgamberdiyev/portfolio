@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader label={p.privacy.updated} title={p.privacy.title} />
-      <section className="shell mt-16 lg:mt-24">
+      <section className="shell mt-10 lg:mt-14">
         <div className="max-w-[68ch] border-t border-line">
           {p.privacy.sections.map((s, i) => (
             <Reveal key={s.h} delay={i * 0.04} className="border-b border-line py-8">

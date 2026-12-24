@@ -44,7 +44,7 @@ export function Nav() {
           <ul className="hidden items-center gap-7 whitespace-nowrap xl:flex 2xl:gap-9">
             {links.map((l) => (
               <li key={l.to}>
-                <Link to={l.to} onClick={close} className={`group relative text-[14px] transition-colors hover:text-bone ${isActive(l.to) ? 'text-bone' : 'text-mist'}`}>
+                <Link to={l.to} onClick={close} className={`group relative text-[0.98rem] transition-colors hover:text-bone ${isActive(l.to) ? 'text-bone' : 'text-mist'}`}>
                   {l.label}
                   <span className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-bone transition-transform duration-500 group-hover:scale-x-100 ${isActive(l.to) ? 'scale-x-100' : 'scale-x-0'}`} />
                 </Link>
@@ -53,16 +53,16 @@ export function Nav() {
           </ul>
 
           <div className="flex items-center gap-4 lg:gap-6">
-            <div className="hidden items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] sm:flex" role="group" aria-label={t.nav.language}>
+            <div className="hidden items-center gap-1 text-[0.95rem] sm:flex" role="group" aria-label={t.nav.language}>
               {LANGS.map((l) => (
                 <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
                   className={`px-1.5 py-1 transition-colors ${lang === l ? 'text-bone' : 'text-ash hover:text-mist'}`}>{l}</button>
               ))}
             </div>
             <div className="hidden md:block">
-              <Button to="/apply" onClick={close} className={`${compact ? 'h-10' : 'h-11'} min-h-0! py-0! px-5 text-[11px] whitespace-nowrap`}>{t.nav.cta}</Button>
+              <Button to="/apply" onClick={close} className={`${compact ? 'h-10' : 'h-11'} min-h-0! py-0! px-5 text-[0.95rem]! whitespace-nowrap`}>{t.nav.cta}</Button>
             </div>
-            <button ref={menuBtn} onClick={() => setOpen(true)} className="flex h-11 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] xl:hidden" aria-expanded={open} aria-controls="mobile-menu">
+            <button ref={menuBtn} onClick={() => setOpen(true)} className="flex h-11 items-center gap-3 text-[0.95rem] xl:hidden" aria-expanded={open} aria-controls="mobile-menu">
               {t.nav.menu}
               <span aria-hidden className="flex flex-col gap-[5px]"><span className="block h-px w-5 bg-bone" /><span className="block h-px w-3 self-end bg-bone" /></span>
             </button>
@@ -79,24 +79,24 @@ export function Nav() {
             style={{ paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
             <div className="shell flex h-20 items-center justify-between">
               <Logo />
-              <button onClick={dismiss} className="h-11 font-mono text-[11px] uppercase tracking-[0.14em]">{t.nav.close} ✕</button>
+              <button onClick={dismiss} className="h-11 text-[0.95rem]">{t.nav.close} ✕</button>
             </div>
             <ul className="shell mt-6 flex flex-1 flex-col justify-center gap-1">
               {links.map((l, i) => (
                 <motion.li key={l.to} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-                  <Link to={l.to} onClick={close} className="flex items-baseline justify-between border-b border-line py-4 text-[2.4rem] font-bold uppercase leading-none tracking-[-0.04em]">
-                    {l.label}<span className="font-mono text-[11px] font-normal text-ash">0{i + 1}</span>
+                  <Link to={l.to} onClick={close} className="flex items-baseline justify-between border-b border-line py-4 text-[2.4rem] font-bold leading-none tracking-[-0.04em]">
+                    {l.label}<span className="font-mono text-[0.85rem] font-normal text-ash">0{i + 1}</span>
                   </Link>
                 </motion.li>
               ))}
             </ul>
             <div className="shell flex items-center justify-between gap-4 pb-8 pt-6">
-              <div className="flex gap-1 font-mono text-[12px] uppercase tracking-[0.12em]">
+              <div className="flex gap-1 text-[0.95rem]">
                 {LANGS.map((l) => (
                   <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`px-2 py-2 ${lang === l ? 'text-bone' : 'text-ash'}`}>{l}</button>
                 ))}
               </div>
-              <Button to="/apply" onClick={close} magnetic={false} className="h-12 min-h-0! py-0! px-5 text-[11px]">{t.nav.cta}</Button>
+              <Button to="/apply" onClick={close} className="h-12 min-h-0! py-0! px-5 text-[0.95rem]!">{t.nav.cta}</Button>
             </div>
           </motion.div>
         )}

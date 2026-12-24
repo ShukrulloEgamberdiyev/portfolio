@@ -275,7 +275,7 @@ export function Application() {
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   {step > 0 ? <button type="button" onClick={() => { if (!sending.current) go(step - 1); }} className="min-h-12 shrink-0 whitespace-nowrap px-1 text-[0.98rem] text-mist hover:text-bone">← {a.back}</button> : <span className="hidden sm:block" />}
-                  <Button type="submit" magnetic={false} disabled={status === 'sending'} className="grow justify-center sm:grow-0">
+                  <Button type="submit" disabled={status === 'sending'} className="grow justify-center sm:grow-0">
                     {status === 'sending' ? a.sending : step === LAST ? (status === 'error' ? a.retry : a.submit) : a.next}
                   </Button>
                 </div>

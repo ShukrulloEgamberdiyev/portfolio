@@ -1,29 +1,24 @@
 import { Hero } from '../components/Hero';
-import { AuthorityStrip } from '../components/AuthorityStrip';
-import { ClientMarquee } from '../components/ClientMarquee';
+import { Services } from '../components/Services';
+import { Proof } from '../components/Proof';
+import { SelectedWork } from '../components/SelectedWork';
 import { Problem } from '../components/Problem';
 import { GrowthSystem } from '../components/GrowthSystem';
-import { Expertise } from '../components/Expertise';
-import { SelectedWork } from '../components/SelectedWork';
-import { WhyFazo } from '../components/WhyFazo';
-import { Process } from '../components/Process';
+import { Faq } from '../components/Faq';
 import { Insights } from '../components/Insights';
-import { Services } from '../components/Services';
 import { FinalCTA } from '../components/FinalCTA';
 
+/** Offer → proof → how it works → objections → action. The form itself lives on /apply. */
 export default function Home() {
   return (
     <>
       <Hero />
-      <AuthorityStrip />
       <Services />
-      <ClientMarquee />
+      <Proof />
+      <SelectedWork />
       <Problem />
       <GrowthSystem />
-      <Expertise />
-      <SelectedWork />
-      <WhyFazo />
-      <Process />
+      <Faq />
       <Insights />
       <FinalCTA />
     </>
