@@ -22,9 +22,9 @@ export default function ArticlePage() {
         back={{ to: '/insights', label: p.insightsPage.title }}
       />
 
-      <article className="shell mt-16 lg:mt-24">
+      <article className="shell mt-10 lg:mt-14">
         {lang !== 'uz' && (
-          <p className="mb-10 border-l border-violet pl-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ash">{p.insightsPage.langNote}</p>
+          <p className="mb-10 border-l border-violet pl-4 text-[0.95rem] text-ash">{p.insightsPage.langNote}</p>
         )}
         <div className="max-w-[68ch]">
           {a.body.map((block, i) => {
@@ -58,7 +58,7 @@ export default function ArticlePage() {
         </Link>
       </article>
 
-      <div className="mt-24 lg:mt-36"><CtaBlock /></div>
+      <div className="mt-10 lg:mt-14"><CtaBlock /></div>
     </>
   );
 }

@@ -76,7 +76,7 @@ function Header() {
           </nav>
           <div className="flex items-center gap-3">
             <a href={`#${IC_FORM_ID}`} onClick={(e) => { e.preventDefault(); goTo(IC_FORM_ID, 'header', open ? closeForNavigation : undefined); }} data-cursor="hover"
-              className="hidden h-11 items-center border border-line-strong px-5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-bone transition-colors hover:border-bone hover:bg-bone hover:text-ink md:inline-flex">
+              className="hidden h-11 items-center border border-line-strong px-5 font-mono text-[12.5px] font-medium uppercase tracking-[0.06em] text-bone transition-colors hover:border-bone hover:bg-bone hover:text-ink md:inline-flex">
               Loyihani muhokama qilish
             </a>
             <button ref={toggleRef} type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="ic-menu" aria-label={open ? 'Menyuni yopish' : 'Menyuni ochish'}
@@ -97,7 +97,7 @@ function Header() {
                 <motion.a key={n.id} href={`#${n.id}`} onClick={go(n.id)}
                   initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05 + i * 0.05, ease }}
                   className="flex items-center justify-between border-b border-line py-5 text-[1.6rem] font-semibold tracking-[-0.02em] text-bone">
-                  {n.label}<span className="font-mono text-[11px] text-ash">0{i + 1}</span>
+                  {n.label}<span className="font-mono text-[12.5px] text-ash">0{i + 1}</span>
                 </motion.a>
               ))}
             </nav>
@@ -132,7 +132,7 @@ function Hero() {
             <ul aria-hidden className="hidden sm:block">
               {CALLOUTS.map((c, i) => (
                 <li key={c.k} className="fade-in absolute" style={{ ...c.pos, ...riseStyle(1.1 + i * 0.25, 0, 0.7) }}>
-                  <span className={`absolute whitespace-nowrap border border-line-strong bg-ink/85 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur ${c.side === 'left' ? 'left-3 -top-[15px]' : 'right-4 -top-[15px]'}`}>
+                  <span className={`absolute whitespace-nowrap border border-line-strong bg-ink/85 px-2.5 py-1.5 font-mono text-[12.5px] uppercase tracking-[0.06em] backdrop-blur ${c.side === 'left' ? 'left-3 -top-[15px]' : 'right-4 -top-[15px]'}`}>
                     <span className={i === 0 ? 'text-forge' : 'text-violet'}>0{i + 1}</span> <span className="text-bone">{c.k}</span> <span className="text-ash">· {c.v}</span>
                   </span>
                 </li>
@@ -154,7 +154,7 @@ function Hero() {
             <IcCta location="hero-secondary" to="tizim" variant="ghost" className="w-full sm:w-auto sm:whitespace-nowrap">{hero.ctaSecondary}</IcCta>
           </div>
           <div {...up(0.36)} className="rise mt-7 border-t border-line pt-5 sm:mt-9">
-            <ol aria-label="Tizim bosqichlari" className="flex flex-wrap items-center gap-x-2.5 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.14em] sm:text-[11px]">
+            <ol aria-label="Tizim bosqichlari" className="flex flex-wrap items-center gap-x-2.5 gap-y-2 font-mono text-[12.5px] uppercase tracking-[0.06em] sm:text-[12.5px]">
               {hero.chain.map((c, i) => (
                 <li key={c} className="flex items-center gap-2.5">
                   <span className={i === hero.chain.length - 1 ? 'text-bone' : 'text-mist'}>{c}</span>
@@ -184,7 +184,7 @@ function Problem() {
       <ul className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
         {problem.cards.map((c, i) => (
           <Reveal as="li" key={c.t} delay={(i % 3) * 0.06} className="group relative bg-ink p-5 transition-colors duration-500 hover:bg-surface-1 sm:p-8">
-            <span className="font-mono text-[11px] text-ash transition-colors duration-500 group-hover:text-forge">{pad2(i + 1)}</span>
+            <span className="font-mono text-[12.5px] text-ash transition-colors duration-500 group-hover:text-forge">{pad2(i + 1)}</span>
             <h3 className="mt-4 text-[1.1rem] font-semibold leading-snug tracking-[-0.015em] text-bone sm:mt-10 sm:text-[1.25rem]">{c.t}</h3>
             <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">{c.d}</p>
           </Reveal>
@@ -213,7 +213,7 @@ function Diagnostics() {
             </Reveal>
             <Reveal delay={0.1}><p className="mt-5 max-w-[52ch] text-[1.05rem] leading-relaxed text-mist">{diagnostics.text}</p></Reveal>
             <Reveal delay={0.12} className="mt-7 border-t border-line pt-5">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-violet">{diagnostics.outcomeTitle}</p>
+              <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-violet">{diagnostics.outcomeTitle}</p>
               <ul className="mt-3 space-y-2">
                 {diagnostics.outcome.map((o) => (
                   <li key={o} className="flex items-start gap-3 text-[0.97rem] leading-snug text-bone/90">
@@ -255,24 +255,24 @@ function Channels() {
           return (
             <Reveal key={c.tag} delay={ci * 0.08} className={`relative flex flex-col overflow-hidden border ${b2b ? 'border-violet/45 bg-[linear-gradient(160deg,rgba(122,107,255,0.10),rgba(122,107,255,0.0)_55%)]' : 'border-line-strong bg-surface-1/70'}`}>
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-8">
-                <span className={`font-mono text-[11px] uppercase tracking-[0.14em] ${b2b ? 'text-violet' : 'text-forge'}`}>{c.tag}</span>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ash">Yo‘l {pad2(ci + 1)}</span>
+                <span className={`font-mono text-[12.5px] uppercase tracking-[0.06em] ${b2b ? 'text-violet' : 'text-forge'}`}>{c.tag}</span>
+                <span className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash">Yo‘l {pad2(ci + 1)}</span>
               </div>
               <div className="flex flex-1 flex-col px-5 py-7 sm:px-8 sm:py-9">
                 <div className="flex items-end justify-between gap-4">
                   <h3 className="max-w-[18ch] text-[1.5rem] font-bold leading-[1.1] tracking-[-0.025em] text-bone sm:text-[1.9rem]">{c.title}</h3>
                   <p aria-hidden className="shrink-0 text-right leading-none">
                     <span className="tabular block text-[3.2rem] font-bold tracking-[-0.05em] text-bone/15 sm:text-[4.2rem]">{c.qty}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ash">dona</span>
+                    <span className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash">dona</span>
                   </p>
                 </div>
                 <p className="mt-4 max-w-[52ch] text-[1rem] leading-relaxed text-mist">{c.text}</p>
-                <p className="mt-8 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ash">{c.segmentsLabel}</p>
+                <p className="mt-8 font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash">{c.segmentsLabel}</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {c.segments.map((s) => <li key={s} className="border border-line-strong px-3 py-1.5 text-[0.9rem] text-bone/90">{s}</li>)}
                 </ul>
                 <div className="mt-auto pt-9">
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ash">Voronka</p>
+                  <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash">Voronka</p>
                   <Chain items={c.flow} accent={b2b ? 'text-violet' : 'text-forge'} className="mt-3" />
                 </div>
               </div>
@@ -327,7 +327,7 @@ function Pipeline() {
                     <Reveal as="li" key={s.t} y={16} delay={r * 0.9 + j * 0.16} className="flex flex-col items-center text-center">
                       {node(i)}
                       <div className={`mt-5 flex h-full w-full flex-col border px-4 py-4 ${isFocus(i) ? 'border-violet/60 bg-violet/[0.08]' : 'border-line bg-surface-1/70'}`}>
-                        <p className={`font-mono text-[9.5px] uppercase tracking-[0.14em] ${isFocus(i) ? 'text-violet' : 'text-ash'}`}>{g.name}</p>
+                        <p className={`font-mono text-[12.5px] uppercase tracking-[0.06em] ${isFocus(i) ? 'text-violet' : 'text-ash'}`}>{g.name}</p>
                         <h3 className="mt-2 text-[1rem] font-semibold uppercase leading-tight tracking-[0.01em] text-bone">{s.t}</h3>
                         <p className="mt-1.5 text-[0.85rem] leading-snug text-mist">{s.d}</p>
                       </div>
@@ -355,7 +355,7 @@ function Pipeline() {
           const first = system.groups[g].from === i;
           return (
             <li key={s.t} className="relative">
-              {first && <p className={`pl-14 font-mono text-[10.5px] uppercase tracking-[0.14em] ${g === 1 ? 'text-violet' : 'text-mist'} ${i === 0 ? '' : 'pt-4'} pb-2`}>{system.groups[g].name}</p>}
+              {first && <p className={`pl-14 font-mono text-[12.5px] uppercase tracking-[0.06em] ${g === 1 ? 'text-violet' : 'text-mist'} ${i === 0 ? '' : 'pt-4'} pb-2`}>{system.groups[g].name}</p>}
               <Reveal y={14} className="flex items-center gap-4">
                 {node(i)}
                 <div className={`min-w-0 flex-1 border px-4 py-3 ${isFocus(i) ? 'border-violet/60 bg-violet/[0.08]' : 'border-line bg-surface-1/70'}`}>
@@ -396,7 +396,7 @@ function Modules() {
         <ol className="border-t border-line lg:col-span-7">
           {modules.items.map((m, i) => (
             <Reveal as="li" key={m.t} delay={i * 0.04} className="group grid grid-cols-[auto_1fr] gap-x-5 border-b border-line py-6 sm:grid-cols-[56px_minmax(0,0.9fr)_minmax(0,1.3fr)] sm:gap-x-8 sm:py-8">
-              <span className="pt-1 font-mono text-[11px] text-ash transition-colors duration-500 group-hover:text-violet">{pad2(i + 1)}</span>
+              <span className="pt-1 font-mono text-[12.5px] text-ash transition-colors duration-500 group-hover:text-violet">{pad2(i + 1)}</span>
               <h3 className="text-[1.25rem] font-bold leading-tight tracking-[-0.02em] text-bone sm:text-[1.45rem]">{m.t}</h3>
               <p className="col-start-2 mt-2 text-[0.97rem] leading-relaxed text-mist sm:col-start-3 sm:mt-0">{m.d}</p>
             </Reveal>
@@ -416,10 +416,10 @@ function CaseReport() {
         <article aria-label="Loyiha hisoboti" className="relative overflow-hidden border border-line-strong bg-surface-1/90">
           <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-forge/[0.08] blur-[110px]" />
           <header className="relative flex flex-col gap-3 border-b border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-bone">
+            <p className="flex items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.06em] text-bone">
               <span aria-hidden className="h-2 w-2 rounded-full bg-forge" />{caseStudy.label}
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
+            <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist">
               Davr: <span className="text-bone">{caseStudy.period}</span>
             </p>
           </header>
@@ -427,7 +427,7 @@ function CaseReport() {
           <dl className="relative grid border-b border-line sm:grid-cols-3">
             {caseStudy.metrics.map((m, i) => (
               <div key={m.k} className={`flex flex-col-reverse px-5 py-8 sm:px-8 sm:py-12 ${i > 0 ? 'border-t border-line sm:border-l sm:border-t-0' : ''}`}>
-                <dt className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mist">{m.k}</dt>
+                <dt className="mt-3 font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist">{m.k}</dt>
                 <dd className={`tabular text-[3rem] font-bold leading-none tracking-[-0.05em] min-[400px]:text-[3.4rem] sm:text-[3.2rem] lg:text-[4.6rem] xl:text-[5.4rem] ${i === 2 ? 'text-bone' : 'text-bone/90'}`}>
                   {m.v.includes(' ')
                     ? <>{m.v.slice(0, m.v.lastIndexOf(' '))}{' '}<span className="ml-0.5 text-[0.4em] font-semibold tracking-[-0.02em] text-mist">{m.v.slice(m.v.lastIndexOf(' ') + 1)}</span></>
@@ -440,7 +440,7 @@ function CaseReport() {
           <ol className="relative grid md:grid-cols-3">
             {caseStudy.story.map((s, i) => (
               <li key={s.k} className={`px-5 py-7 sm:px-8 sm:py-9 ${i > 0 ? 'border-t border-line md:border-l md:border-t-0' : ''}`}>
-                <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mist">
+                <p className="flex items-center gap-2 font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist">
                   <span className={i === 2 ? 'text-forge' : 'text-violet'}>0{i + 1}</span>{s.k}
                 </p>
                 <p className={`mt-4 text-[1rem] leading-relaxed ${i === 2 ? 'text-bone' : 'text-bone/85'}`}>{s.d}</p>
@@ -449,7 +449,7 @@ function CaseReport() {
           </ol>
 
           <footer className="relative flex gap-3 border-t border-line bg-ink/60 px-5 py-5 sm:px-8">
-            <span aria-hidden className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-forge text-[11px] font-bold text-forge">i</span>
+            <span aria-hidden className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-forge text-[12.5px] font-bold text-forge">i</span>
             <p className="text-[0.9rem] leading-snug text-bone/80">{caseStudy.disclaimer}</p>
           </footer>
         </article>
@@ -471,8 +471,8 @@ function Industries() {
             <Reveal as="li" key={it} delay={(i % 3) * 0.05}
               className={`group relative flex min-h-[104px] flex-col justify-between gap-5 p-4 transition-colors duration-500 sm:min-h-[150px] sm:p-7 ${proven ? 'bg-surface-2' : 'bg-ink hover:bg-surface-1'} ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
               <div className="flex items-start justify-between gap-3">
-                <span className="font-mono text-[11px] text-ash">{pad2(i + 1)}</span>
-                {proven && <span className="border border-forge/60 px-1.5 py-1 text-right font-mono text-[9px] uppercase leading-tight tracking-[0.1em] text-forge sm:px-2 sm:text-[9.5px] sm:tracking-[0.14em]">{industries.provenTag}</span>}
+                <span className="font-mono text-[12.5px] text-ash">{pad2(i + 1)}</span>
+                {proven && <span className="border border-forge/60 px-1.5 py-1 text-right font-mono text-[12.5px] uppercase leading-tight tracking-[0.1em] text-forge sm:px-2 sm:text-[12.5px] sm:tracking-[0.06em]">{industries.provenTag}</span>}
               </div>
               <h3 className={`break-words text-[1.05rem] font-bold leading-tight tracking-[-0.02em] min-[400px]:text-[1.15rem] sm:text-[1.6rem] ${last ? 'text-mist' : 'text-bone'}`}>{it}</h3>
             </Reveal>
@@ -545,7 +545,7 @@ function Fit() {
         </div>
         <Reveal delay={0.1} className="lg:col-span-6 lg:pt-16">
           <div className="border border-line-strong bg-surface-1/80">
-            <p className="border-b border-line px-5 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-violet sm:px-8">{fit.listTitle}</p>
+            <p className="border-b border-line px-5 py-4 font-mono text-[12.5px] uppercase tracking-[0.06em] text-violet sm:px-8">{fit.listTitle}</p>
             <ul className="divide-y divide-line">
               {fit.list.map((it) => (
                 <li key={it} className="flex items-center gap-4 px-5 py-4 text-[1rem] text-bone sm:px-8">
@@ -572,7 +572,7 @@ function FaqItem({ q, a, index, open, onToggle }: { q: string; a: string; index:
       <h3>
         <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`${id}-a`} id={`${id}-q`} data-cursor="hover"
           className="group flex min-h-[64px] w-full items-center gap-4 py-5 text-left sm:gap-6">
-          <span className="w-7 shrink-0 font-mono text-[11px] text-ash">{pad2(index + 1)}</span>
+          <span className="w-7 shrink-0 font-mono text-[12.5px] text-ash">{pad2(index + 1)}</span>
           <span className="flex-1 text-[1.05rem] font-semibold leading-snug tracking-[-0.01em] text-bone sm:text-[1.2rem]">{q}</span>
           <span aria-hidden className={`relative flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-300 ${open ? 'border-violet text-violet' : 'border-line-strong text-bone group-hover:border-bone/50'}`}>
             <span className="absolute h-px w-3.5 bg-current" />
@@ -685,7 +685,7 @@ function StickyCta() {
 function MiniFooter() {
   return (
     <footer className="border-t border-line pb-28 pt-10 md:pb-10">
-      <div className="shell flex flex-col items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ash sm:flex-row sm:items-center">
+      <div className="shell flex flex-col items-start justify-between gap-4 font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash sm:flex-row sm:items-center">
         <a href="/" aria-label="FAZO Digital — bosh sahifa" className="tap"><Logo className="text-[14px]" markClass="h-5" /></a>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <span>FAZO Digital © 2026</span>

@@ -31,13 +31,13 @@ export default function ExpertiseDetail() {
         meta={[{ label: d.inSystem, value: m.steps.map((s) => `${String(s + 1).padStart(2, '0')} ${t.system.steps[s].name}`).join('  ·  ') }]}
       />
 
-      <section className="shell mt-20 grid gap-14 lg:mt-28 lg:grid-cols-12">
+      <section className="shell mt-10 grid gap-10 lg:mt-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Label>{d.howLabel}</Label>
           <div className="mt-8 border-t border-line">
             {copy.sections.map((s, k) => (
               <Reveal key={s.h} delay={k * 0.05} className="grid grid-cols-[2.5rem_1fr] gap-x-5 border-b border-line py-8">
-                <span className="font-mono text-[11px] text-ash tabular">{String(k + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[0.85rem] text-ash tabular">{String(k + 1).padStart(2, '0')}</span>
                 <div>
                   <h2 className="text-[1.45rem] font-bold tracking-[-0.03em] sm:text-[1.8rem]">{s.h}</h2>
                   <p className="mt-3 max-w-[54ch] leading-relaxed text-mist">{s.body}</p>
@@ -78,7 +78,7 @@ export default function ExpertiseDetail() {
         </div>
       </section>
 
-      <div className="mt-24 lg:mt-36"><CtaBlock /></div>
+      <div className="mt-10 lg:mt-14"><CtaBlock /></div>
     </>
   );
 }

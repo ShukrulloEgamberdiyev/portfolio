@@ -29,7 +29,7 @@ function Header() {
         <span aria-label="FAZO Digital"><Logo /></span>
         {/* Mobile: the hero CTA is the primary action, so the header button appears only after scrolling. */}
         <a href={`#${AV_FORM_ID}`} onClick={(e) => { e.preventDefault(); goToForm('header'); }} data-cursor="hover"
-          className={`${solid ? 'inline-flex' : 'hidden sm:inline-flex'} h-10 items-center rounded-full border border-line-strong px-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-bone transition-colors hover:border-signal hover:text-signal sm:px-5`}>
+          className={`${solid ? 'inline-flex' : 'hidden sm:inline-flex'} h-10 items-center rounded-full border border-line-strong px-4 font-mono text-[12.5px] font-medium uppercase tracking-[0.06em] text-bone transition-colors hover:border-signal hover:text-signal sm:px-5`}>
           Ariza qoldirish
         </a>
       </div>
@@ -82,10 +82,10 @@ function Hero() {
             {hero.chain.map((c, i) => (
               <li key={c} className="flex items-center gap-1.5">
                 <span style={riseStyle(0.4 + i * 0.09, 6, 0.5)}
-                  className={`rise inline-flex h-8 items-center rounded-full border px-3 font-mono text-[11px] uppercase tracking-[0.1em] backdrop-blur ${i === hero.chain.length - 1 ? 'border-signal/70 bg-signal/10 text-signal' : 'border-line-strong bg-ink/40 text-bone/85'}`}>
+                  className={`rise inline-flex h-8 items-center rounded-full border px-3 font-mono text-[12.5px] uppercase tracking-[0.1em] backdrop-blur ${i === hero.chain.length - 1 ? 'border-signal/70 bg-signal/10 text-signal' : 'border-line-strong bg-ink/40 text-bone/85'}`}>
                   {c}
                 </span>
-                {i < hero.chain.length - 1 && <span aria-hidden className="text-[11px] text-signal/70">→</span>}
+                {i < hero.chain.length - 1 && <span aria-hidden className="text-[12.5px] text-signal/70">→</span>}
               </li>
             ))}
           </ol>
@@ -112,11 +112,11 @@ function Problems() {
           <Reveal as="li" key={c.t} delay={i * 0.06}
             className="group relative overflow-hidden rounded-[16px] border border-line bg-surface-1/70 p-5 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-signal/40 sm:p-7">
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/0 to-transparent transition-colors duration-500 group-hover:via-signal/60" />
-            <span className="absolute right-5 top-5 font-mono text-[11px] text-ash sm:right-7 sm:top-7">0{i + 1}</span>
+            <span className="absolute right-5 top-5 font-mono text-[12.5px] text-ash sm:right-7 sm:top-7">0{i + 1}</span>
             <div className="flex gap-4 sm:block">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-line-strong text-signal"><Icon name={PROBLEM_ICONS[i]} /></span>
               <div className="pr-6 sm:pr-0">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal sm:mt-8">{c.at}</p>
+                <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-signal sm:mt-8">{c.at}</p>
                 <h3 className="mt-1.5 text-[1.1rem] font-semibold uppercase leading-snug tracking-[0.01em] text-bone sm:text-[1.15rem]">{c.t}</h3>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-mist sm:mt-2">{c.d}</p>
               </div>
@@ -136,13 +136,13 @@ function FlowColumn({ title, items, tone }: { title: string; items: string[]; to
     <div className={`relative h-full rounded-[18px] border p-6 sm:p-8 ${accent ? 'border-signal/35 bg-[linear-gradient(160deg,rgba(245,195,59,0.08),rgba(11,11,13,0.9)_55%)]' : 'border-line-strong bg-surface-1/80'}`}>
       <div className="flex items-center justify-between">
         <h3 className="text-[1.6rem] font-bold uppercase tracking-[-0.03em] sm:text-[2rem]">{title}</h3>
-        <span className="font-mono text-[11px] text-ash">{accent ? '02' : '01'}</span>
+        <span className="font-mono text-[12.5px] text-ash">{accent ? '02' : '01'}</span>
       </div>
       <ol className="relative mt-6">
         <span aria-hidden className={`absolute bottom-5 left-[15px] top-5 w-px ${accent ? 'bg-gradient-to-b from-signal/70 to-signal/15' : 'bg-gradient-to-b from-bone/30 to-line'}`} />
         {items.map((it, i) => (
           <Reveal as="li" key={it} y={10} delay={i * 0.06} className="relative flex items-center gap-4 py-1.5">
-            <span className={`relative z-10 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] ${accent ? 'border-signal/70 bg-ink text-signal' : i === items.length - 1 ? 'border-signal bg-signal font-semibold text-ink' : 'border-line-strong bg-ink text-mist'}`}>{String(i + 1).padStart(2, '0')}</span>
+            <span className={`relative z-10 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border font-mono text-[12.5px] ${accent ? 'border-signal/70 bg-ink text-signal' : i === items.length - 1 ? 'border-signal bg-signal font-semibold text-ink' : 'border-line-strong bg-ink text-mist'}`}>{String(i + 1).padStart(2, '0')}</span>
             <span className="text-[1rem] font-medium text-bone/90 sm:text-[1.05rem]">{it}</span>
           </Reveal>
         ))}
@@ -206,7 +206,7 @@ function Expectations() {
               <Reveal as="li" key={c.t} delay={i * 0.06} className="group relative rounded-[16px] border border-line bg-surface-1/70 p-6 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-signal/40 sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border border-signal/50 text-signal"><Icon name={EXPECT_ICONS[i]} /></span>
-                  <span className="font-mono text-[11px] text-ash">0{i + 1}</span>
+                  <span className="font-mono text-[12.5px] text-ash">0{i + 1}</span>
                 </div>
                 <h3 className="mt-7 text-[1.15rem] font-semibold uppercase leading-snug tracking-[0.01em] text-bone">{c.t}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">{c.d}</p>
@@ -306,7 +306,7 @@ function StickyCta() {
 function MiniFooter() {
   return (
     <footer className="border-t border-line pb-28 pt-10 md:pb-10">
-      <div className="shell flex flex-col items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ash sm:flex-row sm:items-center">
+      <div className="shell flex flex-col items-start justify-between gap-4 font-mono text-[12.5px] uppercase tracking-[0.06em] text-ash sm:flex-row sm:items-center">
         <Logo className="text-[14px]" markClass="h-5" />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <span>FAZO Digital © 2026</span>

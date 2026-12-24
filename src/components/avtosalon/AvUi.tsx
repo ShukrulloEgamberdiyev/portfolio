@@ -26,7 +26,7 @@ export function AvCta({ children, location, variant = 'solid', className = '', t
 
 export function Eyebrow({ children, index }: { children: ReactNode; index?: string }) {
   return (
-    <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-mist">
+    <p className="flex items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist">
       {index && <span className="text-signal">{index}</span>}
       <span aria-hidden className="inline-block h-px w-8 bg-line-strong" />
       {children}

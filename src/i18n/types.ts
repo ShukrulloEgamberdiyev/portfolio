@@ -8,8 +8,7 @@ export type CaseCopy = {
   industry: string;
   challenge: string;
   work: string[];
-  result: string[];
-  /** Short headline result shown large on the card. Verified figure or qualitative only. */
+  /** One line: what was done. Results appear only with a period and figures (see Proof), never as a bare "grew". */
   headline: string;
 };
 
@@ -18,14 +17,16 @@ export type Option = { value: string; label: string };
 export type Dict = {
   meta: { title: string; description: string };
   nav: { expertise: string; work: string; process: string; about: string; insights: string; cta: string; menu: string; close: string; skip: string; language: string };
-  hero: { eyebrow: string; lines: Line[]; sub: string; ctaPrimary: string; ctaSecondary: string; qualifier: string; scroll: string };
-  stats: { label: string; campaigns: string; clients: string; brands: string; funnelTop: string; funnelBottom: string };
-  clients: { title: string; note: string };
-  problem: { label: string; title: Line[]; intro: string; rows: { has: string; gap: string }[]; transition: string };
-  system: { label: string; title: Line[]; intro: string; steps: { name: string; output: string; desc: string }[]; outputLabel: string; hint: string };
+  hero: { eyebrow: string; lines: Line[]; sub: string; ctaPrimary: string; ctaSecondary: string };
+  stats: { label: string; campaigns: string; clients: string; brands: string };
+  clients: { title: string };
+  problem: { label: string; title: Line[]; intro: string; rows: { has: string; gap: string }[] };
+  system: { label: string; title: Line[]; intro: string; steps: { name: string; output: string; desc: string }[]; outputLabel: string; more: string };
+  /** Copy around PROOF in data/site.ts. */
+  proof: { title: Line[]; text: string; project: string; period: string; spend: string; customers: string; items: string; perCustomer: string; disclaimer: string };
+  faq: { title: Line[]; items: { q: string; a: string }[] };
   expertise: { label: string; title: Line[]; intro: string; inSystem: string; modules: { name: [string, string]; summary: string; items: string[] }[] };
-  work: { label: string; title: Line[]; challenge: string; system: string; result: string; viewAll: string; openCase: string; mediaNote: string; cases: CaseCopy[] };
-  why: { label: string; title: Line[]; intro: string; fragmentedLabel: string; fragmented: string[]; fragmentedResult: string; fazoLabel: string; pillars: string[]; fazoResult: string; closing: string[] };
+  work: { label: string; title: Line[]; challenge: string; system: string; result: string; viewAll: string; cases: CaseCopy[] };
   process: { label: string; title: Line[]; phases: { name: string; desc: string }[] };
   insights: { label: string; title: Line[]; items: { tag: string; title: string }[]; cta: string; readTime: string };
   /** The three services. Order and ids follow SERVICES in data/site.ts; prices live there, never in the copy. */

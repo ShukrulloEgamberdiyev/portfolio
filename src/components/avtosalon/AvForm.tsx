@@ -342,7 +342,7 @@ export function AvForm() {
       <Chips id="budget" label="Oyiga marketing va reklama uchun qancha budjet ajratasiz?" options={OPT.budget} value={d.budget} onChange={pick('budget')} error={E('budget')} columns="grid-cols-2"
         hint={
           <span className="mt-1 flex gap-2.5 rounded-[10px] border border-signal/25 bg-signal/[0.06] px-3.5 py-3 text-[0.85rem] leading-snug text-bone/85">
-            <span aria-hidden className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-signal text-[10px] font-bold text-signal">i</span>
+            <span aria-hidden className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-signal text-[12.5px] font-bold text-signal">i</span>
             <span>Bu — <b className="font-semibold text-bone">avtosaloningizning</b> marketing va reklamaga ajratadigan umumiy oylik budjeti (reklama xarajatlari bilan birga). Bu <b className="font-semibold text-bone">FAZO Digital xizmati narxi emas</b>.</span>
           </span>
         } />
@@ -430,7 +430,7 @@ export function AvForm() {
 
           {/* Progress */}
           <div className="border-b border-line px-5 pb-5 pt-6 sm:px-10 sm:pt-8">
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mist sm:hidden">
+            <p className="mb-3 font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist sm:hidden">
               Bosqich <span className="tabular text-signal">{step + 1}</span> / 4 · <span className="text-bone">{F.steps[step]}</span>
             </p>
             <ol className="grid grid-cols-4 gap-2" aria-label="Ariza bosqichlari">
@@ -441,7 +441,7 @@ export function AvForm() {
                     <span className="relative block h-[3px] overflow-hidden rounded-full bg-line-strong/60">
                       <motion.span className="absolute inset-0 origin-left rounded-full bg-signal" initial={false} animate={{ scaleX: i <= step ? 1 : 0 }} transition={{ duration: 0.5, ease }} />
                     </span>
-                    <span className={`mt-3 hidden items-center gap-1.5 truncate font-mono text-[11px] uppercase tracking-[0.12em] sm:flex ${state === 'next' ? 'text-ash' : 'text-bone'}`}>
+                    <span className={`mt-3 hidden items-center gap-1.5 truncate font-mono text-[12.5px] uppercase tracking-[0.06em] sm:flex ${state === 'next' ? 'text-ash' : 'text-bone'}`}>
                       <span className={`tabular ${state === 'now' ? 'text-signal' : ''}`}>{state === 'done' ? '✓' : i + 1}</span>
                       <span className="truncate">{s}</span>
                     </span>
@@ -474,7 +474,7 @@ export function AvForm() {
               )}
             </div>
             <div className="flex items-center justify-between gap-3">
-              <button type="button" onClick={goBack} className={`inline-flex h-12 items-center gap-2 rounded-full px-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:text-bone ${step === 0 ? 'invisible' : ''}`}>
+              <button type="button" onClick={goBack} className={`inline-flex h-12 items-center gap-2 rounded-full px-2 font-mono text-[12.5px] uppercase tracking-[0.06em] text-mist transition-colors hover:text-bone ${step === 0 ? 'invisible' : ''}`}>
                 ← {F.back}
               </button>
               <button type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}

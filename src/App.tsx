@@ -1,12 +1,8 @@
 import { MotionConfig } from 'framer-motion';
-import { useEffect } from 'react';
 import { LangProvider } from './i18n';
 import type { Lang } from './i18n/types';
-import { initSmoothScroll } from './lib/scroll';
 import { AppRoutes } from './AppRoutes';
 import { Atmosphere } from './ui/Atmosphere';
-import { Cursor } from './ui/Cursor';
-import { Loader } from './components/Loader';
 import { Nav } from './components/Nav';
 import { Footer } from './components/Footer';
 import { ScrollToTop, Seo } from './components/Seo';
@@ -18,7 +14,6 @@ function SkipLink() {
 }
 
 export default function App({ initialLang }: { initialLang?: Lang }) {
-  useEffect(() => initSmoothScroll(), []);
   return (
     <LangProvider initialLang={initialLang}>
       <MotionConfig reducedMotion="user">
@@ -26,9 +21,7 @@ export default function App({ initialLang }: { initialLang?: Lang }) {
         <ScrollToTop />
         <div className="grain relative min-h-screen bg-ink text-bone">
           <SkipLink />
-          <Loader />
           <Atmosphere />
-          <Cursor />
           <Nav />
           <main id="main" className="relative z-10">
             <AppRoutes />

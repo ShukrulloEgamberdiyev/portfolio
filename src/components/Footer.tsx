@@ -12,13 +12,13 @@ export function Footer() {
   ];
   const linkCls = 'tap text-mist transition-colors hover:text-bone';
   return (
-    <footer className="relative overflow-hidden border-t border-line pt-16" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+    <footer className="relative overflow-hidden border-t border-line pt-12" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       <div className="shell relative">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-12 md:gap-12">
+          <div className="col-span-2 md:col-span-5">
             <Logo className="text-[18px]" />
             <p className="mt-3 text-mist">{t.footer.tagline}</p>
-            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.16em] text-ash">{SIGNATURE}</p>
+            <p className="mt-3 text-[0.95rem] text-ash">{SIGNATURE}</p>
           </div>
           <nav aria-label={t.footer.navLabel} className="md:col-span-3">
             <p className="eyebrow">{t.footer.navLabel}</p>
@@ -39,14 +39,14 @@ export function Footer() {
           </div>
         </div>
 
-        <p aria-hidden className="pointer-events-none outline-text-faint mt-20 select-none whitespace-nowrap text-center text-[24vw] font-bold uppercase leading-[0.75] tracking-[-0.07em] lg:mt-28">
+        <p aria-hidden className="pointer-events-none text-bone/[0.05] mt-20 select-none whitespace-nowrap text-center text-[24vw] font-bold leading-[0.75] tracking-[-0.07em] lg:mt-20">
           FAZO
         </p>
 
-        <div className="flex flex-col justify-between gap-3 border-t border-line py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ash sm:flex-row">
+        <div className="flex flex-col justify-between gap-3 border-t border-line py-6 text-[0.95rem] text-ash sm:flex-row">
           <span>{t.footer.rights}</span>
           <span>{t.footer.location}</span>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="tap text-left uppercase tracking-[0.14em] hover:text-bone sm:text-right">{t.footer.top} ↑</button>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="tap text-left hover:text-bone sm:text-right">{t.footer.top} ↑</button>
         </div>
       </div>
     </footer>

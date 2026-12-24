@@ -1,6 +1,5 @@
 import { MotionConfig } from 'framer-motion';
 import AvtosalonPage from './pages/AvtosalonPage';
-import { Cursor } from './ui/Cursor';
 
 /**
  * The /avtosalon landing as its own small app: rendered by its own entry (src/avtosalon-main.tsx)
@@ -10,7 +9,6 @@ export default function AvtosalonApp() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="grain relative min-h-screen bg-ink text-bone">
-        <Cursor />
         <main id="main" className="relative z-10">
           <AvtosalonPage />
         </main>

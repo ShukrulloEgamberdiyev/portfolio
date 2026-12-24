@@ -1,6 +1,6 @@
 # fazodigital.uz
 
-FAZO Digital — growth & performance agency website. React 18 · TypeScript · Tailwind CSS v4 · Framer Motion · React Router · Lenis.
+FAZO Digital — growth & performance agency website. React 18 · TypeScript · Tailwind CSS v4 · Framer Motion · React Router.
 
 Uch tilda: **UZ** (asosiy, `/`), **RU** (`/ru`), **EN** (`/en`). Har bir sahifa build paytida tayyor HTML ga aylantiriladi (prerender), shuning uchun Google va Telegram/Facebook preview to‘g‘ri ishlaydi.
 
@@ -22,7 +22,7 @@ npm run preview      # build natijasini lokalda ko‘rish
 /about                 FAZO haqida, prinsiplar, raqamlar
 /insights              Maqolalar
 /insights/:slug        3 ta maqola (o‘zbek tilida)
-/apply                 Ariza formasi
+/apply                 Ariza formasi (3 qadam: xizmat → biznes → aloqa; /apply?xizmat=targeting xizmatni tanlab ochadi)
 /privacy               Maxfiylik siyosati
 /avtosalon             Avtosalonlar uchun landing (faqat UZ, alohida header/footer, 4 bosqichli ariza)
 /qurilish              Turar joy quruvchilari uchun landing (faqat UZ, alohida header/footer, 1 bosqichli ariza)
@@ -30,6 +30,11 @@ npm run preview      # build natijasini lokalda ko‘rish
 /avazbek               Avazbek Meliqoziyev shaxsiy portfoliosi (alohida entry, o‘z navbar/footer/CSS; kod: src/avazbek, assetlar: public/avazbek)
 ```
 Har biri `/ru/...` va `/en/...` ko‘rinishida ham mavjud.
+
+## Narxlar va natijalar
+- Xizmat narxlari **faqat** `src/data/site.ts` → `SERVICES` da: Targeting $200 dan (reklama budjeti alohida), SMM + Targeting $1,000 dan, Full Marketing $2,000 dan. Tarjima matnlariga narx yozilmaydi — `tests/applyForm.test.mjs` tekshiradi.
+- Targeting — butun O‘zbekiston; SMM va Full Marketing — Toshkent shahri va viloyati (`nationwide`).
+- Raqamli natija faqat davri, sarfi va sotuvi tasdiqlangan bo‘lsa yoziladi (`PROOF`). Fazilat Estate’dagi “1–3 kun” da’vosi davri va namunasi topilmagani uchun olib tashlangan.
 
 ## Struktura
 ```
