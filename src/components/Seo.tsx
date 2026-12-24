@@ -17,6 +17,7 @@ function upsert(selector: string, create: () => HTMLElement, apply: (el: HTMLEle
 export function Seo() {
   const { pathname } = useLocation();
   const { lang } = useLang();
+  const first = useRef(true);
 
   useEffect(() => {
     const seo = seoFor(pathname === '' ? '/' : pathname, lang);
@@ -32,6 +33,17 @@ export function Seo() {
     if (seo.noindex) upsert('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' }), (el) => el.setAttribute('content', 'noindex, follow'));
     else robots?.remove();
     document.documentElement.lang = lang;
+
+    // The served page already carries its own structured data; after moving to another page it is made again (loaded only then).
+    if (first.current) { first.current = false; return; }
+    let gone = false;
+    const old = document.head.querySelector('script[type="application/ld+json"]');
+    if (seo.noindex) old?.remove();
+    else void import('../lib/structuredData').then(({ structuredData }) => {
+      if (gone) return;
+      upsert('script[type="application/ld+json"]', () => Object.assign(document.createElement('script'), { type: 'application/ld+json' }), (el) => { el.textContent = structuredData(pathname === '' ? '/' : pathname, lang); });
+    }).catch(() => old?.remove()); // another page's description is worse than none
+    return () => { gone = true; };
   }, [pathname, lang]);
 
   return null;
