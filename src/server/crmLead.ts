@@ -6,7 +6,7 @@ export interface CrmEnv {
   CRM_LEADS_SECRET?: string; // o‘sha yerda bir marta ko‘rinadigan kalit
 }
 
-type Flat = Record<string, string>;
+export type Flat = Record<string, string>;
 
 /** formType → ariza ID prefiksi va CRM’da ko‘rinadigan xizmat nomi. */
 const FORMS: Record<string, { prefix: string; service: string }> = {
@@ -31,7 +31,7 @@ const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_ter
 const MIN_FILL_MS = 2000;
 const MAX_BODY = 16_000;
 
-const json = (status: number, body: Record<string, unknown>) =>
+export const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
 async function hmac(secret: string, text: string) {
@@ -57,10 +57,11 @@ export function toCrmLead(p: Flat) {
     name: p.name?.trim() || undefined,
     phone: phone || undefined,
     submittedAt: Number.isNaN(Date.parse(p.submittedAt ?? '')) ? undefined : new Date(p.submittedAt).toISOString(),
+    sentAt: Number(p.sentAt) > 0 ? Math.round(Number(p.sentAt)) : undefined,
     landingUrl: p.page || undefined,
     referrer: p.referrer || undefined,
     utm: Object.fromEntries(UTM.filter((k) => p[k]).map((k) => [k, p[k]])),
-    answers: Object.keys(LABELS).filter((k) => p[k]?.trim() && p[k].trim() !== '—').map((k) => ({ key: k, question: LABELS[k], value: p[k].trim().slice(0, 3000) })),
+    answers: Object.keys(LABELS).filter((k) => p[k]?.trim() && p[k].trim() !== '—' && !(p.formVersion === '2' && ['problemDetail', 'contact'].includes(k))).map((k) => ({ key: k, question: LABELS[k], value: p[k].trim().slice(0, 3000) })),
     ...(id.startsWith('TEST-') ? { test: true } : {}),
   };
 }
@@ -76,12 +77,8 @@ function sameSite(request: Request) {
   }
 }
 
-/**
- * Javob ma’nosi brauzer navbati uchun:
- *  200 — CRM qabul qildi; 4xx (429 dan tashqari) — qayta yuborish befoyda; 429/5xx — keyinroq qayta yuboriladi.
- */
-export async function handleCrmLead(request: Request, env: CrmEnv, fetchImpl: typeof fetch = fetch): Promise<Response> {
-  if (!env.CRM_LEADS_URL || !env.CRM_LEADS_SECRET) return json(503, { ok: false, configured: false });
+/** Umumiy tekshiruv: shu saytdan kelganmi, hajmi, JSON, spam. Xato bo‘lsa tayyor javob qaytaradi. */
+export async function checkApplication(request: Request): Promise<Flat | Response> {
   if (!sameSite(request)) return json(403, { ok: false, error: 'origin' });
   const text = await request.text();
   if (text.length > MAX_BODY) return json(413, { ok: false, error: 'too_large' });
@@ -93,31 +90,56 @@ export async function handleCrmLead(request: Request, env: CrmEnv, fetchImpl: ty
     return json(400, { ok: false, error: 'bad_json' });
   }
   if (p.hp || !(Number(p.elapsed) >= MIN_FILL_MS)) return json(400, { ok: false, error: 'spam' });
-  const lead = toCrmLead(p);
-  if (!lead) return json(400, { ok: false, error: 'bad_form' });
+  return p;
+}
 
+/** Tashrifchi belgisi: IP o‘zi hech qayerga yuborilmaydi va saqlanmaydi. */
+export async function clientOf(request: Request, secret: string) {
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  return (await hmac(secret, `ip:${ip}`)).slice(0, 32);
+}
+
+type Sent = { ok: boolean; status: number; duplicate: boolean; updated: boolean; fingerprint?: string };
+/** Imzolab CRM’ga yuboradi. ok = CRM aynan shu ariza ID’sini saqlaganini tasdiqladi; status 0 = javob kelmadi. */
+export async function postSigned(client: string, env: CrmEnv, lead: { submissionId: string; [k: string]: unknown }, fetchImpl: typeof fetch, timeoutMs: number): Promise<Sent> {
+  const secret = env.CRM_LEADS_SECRET ?? '';
   const body = JSON.stringify(lead);
   const ts = String(Date.now());
-  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
   try {
-    const res = await fetchImpl(env.CRM_LEADS_URL, {
+    const res = await fetchImpl(env.CRM_LEADS_URL ?? '', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-fazo-timestamp': ts,
-        'x-fazo-signature': `sha256=${await hmac(env.CRM_LEADS_SECRET, `${ts}.${body}`)}`,
-        'x-fazo-client': (await hmac(env.CRM_LEADS_SECRET, `ip:${ip}`)).slice(0, 32), // IP o‘zi yuborilmaydi
+        'x-fazo-signature': `sha256=${await hmac(secret, `${ts}.${body}`)}`,
+        'x-fazo-client': client,
       },
       body,
-      signal: AbortSignal.timeout(12_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
-    const r = (await res.json().catch(() => null)) as { ok?: boolean; submissionId?: string; duplicate?: boolean } | null;
-    if (res.ok && r?.ok === true && r.submissionId === lead.submissionId) return json(200, { ok: true, submissionId: lead.submissionId, duplicate: r.duplicate === true });
-    console.error('[crm lead] not accepted', res.status);
-    // 401 — kalit noto‘g‘ri sozlangan: ariza yo‘qolmasin, brauzer navbatida kutsin.
-    return json(res.status === 400 || res.status === 413 ? 422 : res.status === 429 ? 429 : 502, { ok: false, error: 'crm' });
+    const r = (await res.json().catch(() => null)) as { ok?: boolean; submissionId?: string; duplicate?: boolean; updated?: boolean; fingerprint?: unknown } | null;
+    const ok = res.ok && r?.ok === true && r.submissionId === lead.submissionId;
+    if (!ok) console.error('[crm lead] not accepted', res.status);
+    return { ok, status: res.status, duplicate: r?.duplicate === true, updated: r?.updated === true, ...(typeof r?.fingerprint === 'string' && r.fingerprint ? { fingerprint: r.fingerprint } : {}) };
   } catch {
     console.error('[crm lead] unreachable');
-    return json(504, { ok: false, error: 'crm_unreachable' });
+    return { ok: false, status: 0, duplicate: false, updated: false };
   }
+}
+
+/**
+ * Zaxira yo‘l: faqat jadvalga tushgan arizani CRM’ga keyinroq yetkazish. Javob ma’nosi brauzer navbati uchun:
+ *  200 — CRM qabul qildi; 4xx (429 dan tashqari) — qayta yuborish befoyda; 429/5xx — keyinroq qayta yuboriladi.
+ */
+export async function handleCrmLead(request: Request, env: CrmEnv, fetchImpl: typeof fetch = fetch): Promise<Response> {
+  if (!env.CRM_LEADS_URL || !env.CRM_LEADS_SECRET) return json(503, { ok: false, configured: false });
+  const p = await checkApplication(request);
+  if (p instanceof Response) return p;
+  const lead = toCrmLead(p);
+  if (!lead) return json(400, { ok: false, error: 'bad_form' });
+  const r = await postSigned(await clientOf(request, env.CRM_LEADS_SECRET), env, lead, fetchImpl, 12_000);
+  if (r.ok) return json(200, { ok: true, submissionId: lead.submissionId, duplicate: r.duplicate });
+  if (r.status === 0) return json(504, { ok: false, error: 'crm_unreachable' });
+  // 401 — kalit noto‘g‘ri sozlangan: ariza yo‘qolmasin, brauzer navbatida kutsin.
+  return json(r.status === 400 || r.status === 413 ? 422 : r.status === 429 ? 429 : 502, { ok: false, error: 'crm' });
 }

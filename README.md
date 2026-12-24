@@ -50,6 +50,20 @@ scripts/prerender.mjs   HTML sahifalarni va sitemap'ni yaratadi
 docs/apps-script.gs     Google Sheets'ga ariza yozadigan skript
 ```
 
+## Ariza yo‘li (server navbati)
+1. Forma → `POST /api/lead`. So‘rov sahifa yopilsa ham tugaydi (`keepalive`).
+2. Server arizani **saytning o‘z bazasiga** yozadi (`LEAD_QUEUE_DATABASE_URL`, CRM bazasidan alohida Postgres). Muvaffaqiyat faqat shu yozuv tasdiqlangach qaytadi.
+3. Javobdan keyin ariza imzolanib CRM’ga beriladi: CRM lid ochadi va jadvalga yozadi. CRM ishlamasa, jadvalga shu serverdan yoziladi va CRM keyin arizani jadval qismisiz oladi (ikkinchi qator yo‘q).
+4. Hech biri ishlamasa ariza navbatda turadi: 1, 2, 4 … daqiqa, ko‘pi bilan 6 soatda bir uriniladi, oxirgi urinish yo‘q. Navbatni `GET /api/lead-queue` yuradi (cron-job.org har daqiqa, `Authorization: Bearer CRON_SECRET`; Vercel Cron kuniga bir marta zaxira; har yangi ariza ham kutayotganlarni yetkazadi).
+5. Baza sozlanmagan yoki ishlamasa: CRM yoki Google shu so‘rov ichida tasdiqlasagina muvaffaqiyat; aks holda forma jadvalga o‘zi yozadi, u ham bo‘lmasa xato ko‘rsatiladi va javoblar saqlanib qoladi.
+
+- **Manzil:** qaysi forma qaysi Google skriptga yozilishi faqat `src/server/sheetTargets.ts` da. So‘rovdagi manzil o‘qilmaydi. CRM ham o‘zida tasdiqlangan manzil bilan solishtiradi (Lidlar → Manbalar → "Tasdiqlangan Google skript manzillari").
+- **Dublikat va parallel ishlar:** bitta Ariza ID = bitta qator = bitta lid. Har ishchi `lease` va `revision` bilan yozadi; tuzatish eski yozuv tugagach ketadi; kechikkan eski nusxa (`sentAt`) yangisini bosmaydi.
+- **Shaxsiy ma’lumot:** CRM tasdiqlagan zahoti kontakt navbatdan o‘chadi, 30 kun faqat ID va iz qoladi (takrorni tanish uchun). Yetkazilmagan ariza o‘chirilmaydi. IP saqlanmaydi, faqat uning kalitli izi.
+- `/api/lead-queue` javobi: `waiting`, `oldestMinutes`, `lastError` — kontaktsiz.
+
+Kod: `api/lead.ts`, `api/lead-queue.ts`, `src/server/lead.ts`, `leadStore.ts`, `leadDb.ts`, `sheetTargets.ts`; test: `tests/leadQueue.test.mjs` (PGlite; haqiqiy Postgres’da: `LEAD_QUEUE_TEST_URL=postgres://… node --test tests/leadQueue.test.mjs`), `tests/serverLead.test.mjs`.
+
 ## Ariza → Google Sheets
 Ariza xizmati 2026-09-22 kuni ishga tushirildi. Arizalar [Targeting Xizmat → Sayt arizalari](https://docs.google.com/spreadsheets/d/1pGD_lRrl9cz_CWWRQgRncFoJwShUz3K1qpiFFrcywYo/edit#gid=1999326885) varag‘iga yoziladi.
 

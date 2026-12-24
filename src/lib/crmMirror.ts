@@ -1,8 +1,9 @@
 import { onApplicationAttempt, type AttemptPhase } from './applicationTransport';
 
 /**
- * Every application also goes to the CRM through /api/crm-lead (this site's own server signs it).
- * Independent of the Google Sheets delivery: the visitor's success or error screen never depends on it.
+ * Safety net only. Normally /api/lead keeps the application in the site's own queue (or the CRM) and nothing stays here. When neither confirmed it
+ * (server down, or it reached Google Sheets only), the copy goes to the CRM through /api/crm-lead later.
+ * The visitor's success or error screen never depends on it.
  * What the CRM has not confirmed yet waits in this browser and is sent again on the next page view, for at
  * most 7 days. The submission id keeps repeats from becoming second leads.
  */
@@ -66,6 +67,7 @@ export function mirrorToCrm(payload: Record<string, string>, phase: AttemptPhase
     write([...others, { at: now, payload: rest, holdUntil: now + HOLD_MS, ...(prev ? { prev } : {}) }]);
     return;
   }
+  if (phase === 'stored') { write(others); return; } // our server has this version, older ones are obsolete
   // A refused correction leaves the earlier version, if one was still waiting.
   if (phase === 'refused') { write(waiting?.prev ? [...others, waiting.prev] : others); return; }
   write([...others, { at: now, payload: rest }]);

@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "crons": [{ "path": "/api/lead-queue", "schedule": "0 2 * * *" }],
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
