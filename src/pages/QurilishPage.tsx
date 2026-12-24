@@ -29,7 +29,7 @@ function Flow({ steps, className = '' }: { steps: string[]; className?: string }
         const last = i === steps.length - 1;
         return (
           <li key={t} className="flex items-center gap-2">
-            <span className={`inline-flex min-h-10 items-center border px-3.5 text-[0.95rem] font-semibold tracking-[-0.01em] sm:min-h-12 sm:px-5 sm:text-[1.1rem] ${last ? 'border-violet bg-violet text-white' : 'border-line-strong bg-ink text-bone'}`}>{t}</span>
+            <span className={`inline-flex min-h-10 items-center border px-3.5 text-[0.95rem] font-semibold tracking-[-0.01em] sm:min-h-12 sm:px-5 sm:text-[1.1rem] ${last ? 'border-violet bg-violet-deep text-white' : 'border-line-strong bg-ink text-bone'}`}>{t}</span>
             {!last && <span aria-hidden className="text-mist">→</span>}
           </li>
         );

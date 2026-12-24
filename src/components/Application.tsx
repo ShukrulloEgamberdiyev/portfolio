@@ -74,13 +74,15 @@ export function Application() {
     setData((d) => ({ ...d, ...patch }));
   };
 
-  // Answers survive a reload or a trip to another page in this browser session; ?xizmat=targeting opens with the service chosen.
+  // Answers survive a reload or a trip to another page in this browser session; ?xizmat=targeting&soha=furniture opens with those chosen.
   useEffect(() => {
     startedAt.current = Date.now();
     try {
       const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null') as { data?: unknown; step?: number; id?: string } | null;
-      const linked = new URLSearchParams(window.location.search).get('xizmat');
+      const query = new URLSearchParams(window.location.search);
+      const linked = query.get('xizmat');
       const draft = cleanDraft(saved?.data);
+      draft.industry = cleanDraft({ industry: query.get('soha') }).industry ?? draft.industry;
       if (isServiceId(linked) && linked !== draft.service) { draft.service = linked; draft.priceFit = undefined; }
       setData(draft);
       if (typeof saved?.id === 'string') submissionId.current = saved.id;

@@ -114,7 +114,7 @@ function Chips({ id, label, options, value, onChange, multi = false, error, hint
   const gid = useId();
   const selected = (o: string) => (Array.isArray(value) ? value.includes(o) : value === o);
   return (
-    <fieldset data-field={id} role={multi ? 'group' : 'radiogroup'} aria-labelledby={`${id}-legend`} aria-required="true" aria-invalid={error ? true : undefined}
+    <fieldset data-field={id} role={multi ? 'group' : 'radiogroup'} aria-labelledby={`${id}-legend`} aria-required={multi ? undefined : true} aria-invalid={!multi && error ? true : undefined}
       aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-err` : ''].filter(Boolean).join(' ') || undefined} className="min-w-0">
       <legend id={`${id}-legend`} className="text-[0.95rem] font-medium text-bone">
         {label}<span className="text-signal"> *</span>

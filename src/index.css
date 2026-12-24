@@ -21,6 +21,7 @@
   --color-line-strong: rgb(245 245 245 / 0.18);
   --color-violet: #7a6bff;   /* accent — used as light, rarely as fill */
   --color-violet-soft: #a89eff; /* accent for text: ≈8:1 on ink */
+  --color-violet-deep: #5f4ff0; /* fill under white text: ≈5.6:1 */
   --color-cobalt: #2f45ff;
   --color-signal: #f5c33b;   /* yellow accent — used by the /avtosalon landing */
   --color-alert: #ff7a6b;    /* form validation messages on /avtosalon, /qurilish */

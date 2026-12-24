@@ -29,7 +29,7 @@ export function CountUp({ to, suffix = '', duration = 1.8 }: { to: number; suffi
   }, [armed, inView, to, duration]);
 
   return (
-    <span ref={ref} className="tabular" aria-label={`${to}${suffix}`}>
+    <span ref={ref} className="tabular" role="img" aria-label={`${to}${suffix}`}>
       <span aria-hidden>{value}{suffix}</span>
     </span>
   );

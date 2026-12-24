@@ -22,7 +22,7 @@ export default function ArticlePage() {
         back={{ to: '/insights', label: p.insightsPage.title }}
       />
 
-      <article className="shell mt-10 lg:mt-14">
+      <article lang="uz" className="shell mt-10 lg:mt-14">
         {lang !== 'uz' && (
           <p className="mb-10 border-l border-violet pl-4 text-[0.95rem] text-ash">{p.insightsPage.langNote}</p>
         )}

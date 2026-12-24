@@ -197,11 +197,11 @@ export const faq = {
   eyebrow: 'Savollar',
   title: 'Ko‘p beriladigan savollar.',
   items: [
-    { q: 'Faqat target reklama qilib berasizlarmi?', a: 'Bizning asosiy yondashuvimiz faqat reklama kabinetini boshqarish emas. Reklama natijasi taklif, reklama materiallari, sahifa va sotuv jarayoniga ham bog‘liq bo‘lgani uchun loyihaga tizim sifatida qaraymiz.' },
+    { q: 'Faqat target reklama qilib berasizlarmi?', a: 'Ha, Targeting alohida xizmat sifatida ham bor. Lekin natija taklif, reklama materiallari, sahifa va sotuv jarayoniga ham bog‘liq, shuning uchun avval shularni birga ko‘rib chiqamiz.' },
     { q: 'Kontentni ham tayyorlaysizlarmi?', a: 'Loyiha ehtiyojiga qarab suratga olish, montaj, dizayn, reklama matnlari va materiallarini tayyorlash jarayonga kiritilishi mumkin.' },
     { q: 'CRM bo‘lmasa nima qilamiz?', a: 'Kerak bo‘lsa murojaatlarni yig‘ish, ularning holati va qayta aloqa jarayonini nazorat qilish uchun CRM tizimini qurishga yordam beramiz.' },
     { q: 'Sotuv bo‘limimiz bo‘lmasa-chi?', a: 'Loyiha ehtiyojiga qarab sotuv jarayoni, suhbat skriptlari, ish ko‘rsatkichlari va menejerlar bilan ishlash tizimini shakllantirishga yordam berishimiz mumkin.' },
-    { q: 'Faqat Toshkentdagi bizneslar bilan ishlaysizlarmi?', a: 'Yo‘q. O‘zbekiston bo‘ylab ishlab chiqarish bizneslari bilan loyihalarni ko‘rib chiqamiz.' },
+    { q: 'Faqat Toshkentdagi bizneslar bilan ishlaysizlarmi?', a: 'Target reklama butun O‘zbekistonda ishlaydi. Suratga olish, SMM va to‘liq marketing hozircha Toshkent shahri va viloyatida.' },
     { q: 'Qancha reklama budjeti kerak?', a: 'Bu mahsulot, hudud, auditoriya va maqsadga bog‘liq. Diagnostikadan keyin loyiha uchun real reklama budjeti bo‘yicha tavsiya beriladi.' },
     { q: 'Natija qancha vaqtda chiqadi?', a: 'Aniq muddatni oldindan kafolatlab bo‘lmaydi. Natija mahsulot, narx, bozor, reklama budjeti va sotuv jarayoniga bog‘liq. Dastlabki ma’lumotlar asosida kampaniyalar bosqichma-bosqich optimallashtiriladi.' },
   ],

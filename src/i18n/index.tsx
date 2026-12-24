@@ -1,3 +1,4 @@
+import { INDUSTRIES } from '../content/industries';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Dict, Lang } from './types';
 import type { PageDict } from './pageTypes';
@@ -49,6 +50,8 @@ export function LangProvider({ children, initialLang }: { children: ReactNode; i
     if (next === lang) return;
     if (typeof window === 'undefined') { setLangState(next); return; }
     const rest = window.location.pathname.replace(/^\/(ru|en)(?=\/|$)/, '') || '/';
+    // Industry pages exist in Uzbek only: another language goes to its home page instead of a 404.
+    if (INDUSTRIES.some((x) => x.path === rest.replace(/\/+$/, ''))) { window.location.assign(langPrefix(next) || '/'); return; }
     window.location.assign(`${langPrefix(next)}${rest}${window.location.search}`);
   };
 

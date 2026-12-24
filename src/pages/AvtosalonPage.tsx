@@ -294,7 +294,7 @@ function StickyCta() {
     };
   }, []);
   return (
-    <div aria-hidden={!show}
+    <div aria-hidden={!show} {...(show ? {} : { inert: '' })}
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/85 px-4 pt-3 backdrop-blur-xl transition-[transform,opacity] duration-400 md:hidden ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'}`}
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
       <AvCta location="sticky-mobile" className="w-full">Ariza qoldirish</AvCta>

@@ -82,7 +82,13 @@ test('language versions: html lang, og:locale and hreflang agree', opts, () => {
 test('sitemap and robots point at pages that exist on the served host', opts, () => {
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.ok(urls.length >= 68);
+  assert.ok(urls.length >= 64);
+  assert.equal(new Set(urls).size, urls.length, 'no URL twice');
+  for (const u of urls) {
+    const rel = u.slice(SITE.length).replace(/^\/|\/$/g, '');
+    const page = pages.find((p) => p.rel === (rel ? `${rel}/index.html` : 'index.html'));
+    if (page) assert.equal((page.html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1], u, `sitemap lists a non-canonical address: ${u}`);
+  }
   for (const u of urls) {
     assert.ok(u.startsWith(`${SITE}/`), u);
     const path = u.slice(SITE.length).replace(/^\/|\/$/g, '');
@@ -112,4 +118,34 @@ test('no canonical, hreflang or sitemap URL ends in a trailing slash that Vercel
   const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
   assert.doesNotMatch(sitemap, bad);
   assert.match(sitemap, /<loc>https:\/\/www\.fazodigital\.uz\/ru<\/loc>/);
+});
+
+test('structured data: valid JSON, prices match the site, only absolute addresses that exist', opts, async () => {
+  const site = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
+  const ld = (rel) => JSON.parse(pages.find((p) => p.rel === rel).html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  for (const p of pages.filter((x) => !/^(404|avtosalon|qurilish|ishlab-chiqarish|card)/.test(x.rel))) {
+    assert.equal((p.html.match(/application\/ld\+json/g) || []).length, 1, p.rel);
+    const g = ld(p.rel);
+    assert.equal(g[0]['@type'], 'ProfessionalService', p.rel);
+    if (!/^(ru\/|en\/)?index\.html$/.test(p.rel)) assert.ok(g.find((x) => x['@type'] === 'BreadcrumbList')?.itemListElement.length >= 2, `${p.rel}: breadcrumb`);
+  }
+  assert.deepEqual(ld('index.html').filter((x) => x['@type'] === 'Service').map((x) => x.offers.priceSpecification.minPrice), [...site.matchAll(/price: (\d+)/g)].map((m) => Number(m[1])));
+  assert.equal(ld('insights/arzon-lid-qimmat/index.html').find((x) => x['@type'] === 'Article').datePublished, '2026-09-02');
+});
+
+test('no unproven claim and no old price anywhere on the general site', opts, () => {
+  for (const { rel, html } of pages) {
+    if (/^(qurilish|avtosalon|ishlab-chiqarish|card)/.test(rel)) continue;
+    const text = html.replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(text, /\$2,500|1–3 (kun|дня|days)/, rel);
+  }
+});
+
+test('industry pages: Uzbek only, own title, form opens with the industry chosen', opts, () => {
+  for (const [rel, soha] of [['mebel', 'furniture'], ['talim', 'education']]) {
+    const { html } = pages.find((p) => p.rel === `${rel}/index.html`);
+    assert.match(html, new RegExp(`/apply\\?soha=${soha}`));
+    assert.doesNotMatch(html.slice(0, html.indexOf('</head>')), /hreflang="(ru|en)"/);
+    assert.equal(pages.some((p) => p.rel === `ru/${rel}/index.html`), false);
+  }
 });

@@ -3,9 +3,9 @@
 export const AV_FORM_ID = 'ariza';
 
 export const hero = {
-  eyebrow: 'Avtosalonlar uchun · Butun O‘zbekiston bo‘ylab',
+  eyebrow: 'Avtosalonlar uchun · Targeting butun O‘zbekistonda, to‘liq marketing Toshkent shahri va viloyatida',
   audience: 'Avtosalonlar uchun',
-  region: 'Butun O‘zbekiston bo‘ylab',
+  region: 'Targeting butun O‘zbekistonda, to‘liq marketing Toshkent shahri va viloyatida',
   title: 'Avtosaloningiz uchun marketing va sotuv tizimini quramiz',
   text: 'Strategiya, kontent, target reklama, murojaatlar, CRM va sotuv jarayonlarini bitta tizimga bog‘laymiz.',
   /** Mobile hero: shorter line so the CTA fits the first screen (Instagram in-app browser). */
