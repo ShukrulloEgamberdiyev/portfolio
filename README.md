@@ -50,6 +50,14 @@ scripts/prerender.mjs   HTML sahifalarni va sitemap'ni yaratadi
 docs/apps-script.gs     Google Sheets'ga ariza yozadigan skript
 ```
 
+## Ariza yo‘li (server navbati)
+1. Forma → `POST /api/lead` (shu saytning serveri). Sahifa yopilsa ham so‘rov tugaydi (`keepalive`).
+2. Server arizani imzolab CRM’ga beradi. CRM uni avval bazaga yozadi, keyin lid ochadi va Google jadvalga yozadi. Xato bo‘lsa CRM o‘zi qayta urinadi (1, 2, 4 … daqiqa, ko‘pi bilan 6 soat), brauzer kerak emas.
+3. CRM javob bermasa, server arizani to‘g‘ridan-to‘g‘ri jadvalga yozadi; CRM uni solishtirishda (har 30 daqiqa) topib lidga aylantiradi.
+4. `CRM_LEADS_URL` / `CRM_LEADS_SECRET` kiritilmagan bo‘lsa yoki server ishlamasa, forma avvalgidek jadvalga o‘zi yozadi.
+
+Bitta Ariza ID = bitta lid = bitta qator. Kod: `api/lead.ts`, `src/server/lead.ts`, `src/lib/applicationTransport.ts`; test: `tests/serverLead.test.mjs`.
+
 ## Ariza → Google Sheets
 Ariza xizmati 2026-09-22 kuni ishga tushirildi. Arizalar [Targeting Xizmat → Sayt arizalari](https://docs.google.com/spreadsheets/d/1pGD_lRrl9cz_CWWRQgRncFoJwShUz3K1qpiFFrcywYo/edit#gid=1999326885) varag‘iga yoziladi.
 
