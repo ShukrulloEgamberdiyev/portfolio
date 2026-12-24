@@ -230,7 +230,7 @@ function Diagnostics() {
             {diagnostics.items.map((it, i) => (
               <Reveal as="li" key={it.t} delay={i * 0.06}
                 className={`relative flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10 ${i > 0 ? 'border-t border-line' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''}`}>
-                <span className="font-mono text-[2.4rem] font-medium leading-none tracking-[-0.04em] text-bone/20">{pad2(i + 1)}</span>
+                <span className="font-mono text-[2.4rem] font-medium leading-none tracking-[-0.04em] text-ash">{pad2(i + 1)}</span>
                 <div>
                   <h3 className="text-[1.2rem] font-bold leading-tight tracking-[-0.015em] text-bone">{it.t}</h3>
                   <p className="mt-1.5 text-[0.92rem] leading-snug text-mist">{it.d}</p>
@@ -305,7 +305,7 @@ function Pipeline() {
   const groupOf = (i: number) => system.groups.findIndex((g) => i >= g.from && i <= g.to);
   const isFocus = (i: number) => i === system.focus;
   const node = (i: number) => (
-    <span className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-[12px] ${isFocus(i) ? 'border-violet bg-violet text-white shadow-[0_0_40px_-4px_rgba(122,107,255,0.7)]' : i === system.stages.length - 1 ? 'border-forge/70 bg-ink text-forge' : 'border-line-strong bg-ink text-bone'}`}>{pad2(i + 1)}</span>
+    <span className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-[12px] ${isFocus(i) ? 'border-violet bg-violet-deep text-white shadow-[0_0_40px_-4px_rgba(122,107,255,0.7)]' : i === system.stages.length - 1 ? 'border-forge/70 bg-ink text-forge' : 'border-line-strong bg-ink text-bone'}`}>{pad2(i + 1)}</span>
   );
 
   return (
@@ -496,7 +496,7 @@ function States() {
         {states.items.map((s, i) => (
           <Reveal as="li" key={s.t} delay={i * 0.08} className="group relative flex flex-col border border-line-strong bg-surface-1/70 p-6 transition-colors duration-500 hover:border-bone/35 sm:p-8">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[2.8rem] font-medium leading-none tracking-[-0.04em] text-bone/20 transition-colors duration-500 group-hover:text-violet">{pad2(i + 1)}</span>
+              <span className="font-mono text-[2.8rem] font-medium leading-none tracking-[-0.04em] text-ash transition-colors duration-500 group-hover:text-violet">{pad2(i + 1)}</span>
               <span aria-hidden className="flex gap-1.5">
                 {[0, 1, 2].map((k) => <span key={k} className={`h-1.5 w-6 ${k <= i ? 'bg-violet' : 'bg-line-strong'}`} />)}
               </span>
@@ -523,7 +523,7 @@ function Process() {
         <span aria-hidden className="absolute left-[calc(100%/12)] right-[calc(100%/12)] top-[21px] hidden h-px bg-line-strong lg:block" />
         {process.steps.map((s, i) => (
           <Reveal as="li" key={s.t} delay={i * 0.07} className="relative flex gap-4 lg:block">
-            <span className={`relative z-10 flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full border font-mono text-[12px] lg:mx-auto ${i === 0 ? 'border-violet bg-violet text-white' : 'border-line-strong bg-ink text-bone'}`}>{pad2(i + 1)}</span>
+            <span className={`relative z-10 flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full border font-mono text-[12px] lg:mx-auto ${i === 0 ? 'border-violet bg-violet-deep text-white' : 'border-line-strong bg-ink text-bone'}`}>{pad2(i + 1)}</span>
             <div className="min-w-0 flex-1 border border-line bg-surface-1/70 px-4 py-3.5 lg:mx-1.5 lg:mt-5 lg:min-h-[150px] lg:px-4 lg:py-5">
               <h3 className="text-[1rem] font-semibold uppercase tracking-[0.01em] text-bone">{s.t}</h3>
               <p className="mt-1 text-[0.88rem] leading-snug text-mist lg:mt-2">{s.d}</p>

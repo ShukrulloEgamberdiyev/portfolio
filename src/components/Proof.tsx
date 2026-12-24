@@ -18,7 +18,7 @@ export function Proof() {
         <Headline id="proof-title" lines={p.title} className="display-md" />
         <p className="lead mt-4 max-w-[56ch]">{p.text}</p>
         <Reveal className="mt-8 border border-line-strong bg-ink lg:mt-12">
-          <p className="border-b border-line px-4 py-4 sm:px-8"><span className="font-semibold">{p.project}</span> <span className="whitespace-nowrap text-mist">· {p.period}</span></p>
+          <p className="border-b border-line px-4 py-4 sm:px-8"><span className="block font-semibold">{p.project}</span><span className="block text-mist">{p.period}</span></p>
           <dl className="grid grid-cols-2 lg:grid-cols-4">
             {cells.map((c, i) => (
               <div key={c.k} className={`flex flex-col-reverse justify-end gap-1 border-line p-4 sm:p-8 ${i % 2 ? '' : 'border-r'} ${i < 2 ? 'border-b lg:border-b-0' : ''} ${i === 1 ? 'lg:border-r' : ''}`}>

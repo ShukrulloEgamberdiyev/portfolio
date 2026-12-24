@@ -10,7 +10,8 @@ import { Headline } from '../ui/Headline';
  * Three services. The price, the scope and the coverage of one open when it is picked, so a visitor never reads
  * a price that belongs to another service. On a phone the details open under the card, on a desktop beside the list.
  */
-export function Services() {
+export function Services({ industry }: { industry?: string } = {}) {
+  const soha = industry ? `&soha=${industry}` : '';
   const { t, lang } = useLang();
   const s = t.services;
   const [open, setOpen] = useState<ServiceId | null>(null);
@@ -53,12 +54,12 @@ export function Services() {
                     {it.includes.map((g) => <li key={g} className="flex gap-3 leading-snug text-bone/90"><span aria-hidden className="text-violet">+</span>{g}</li>)}
                   </ul>
                   <p className="mt-5 text-mist">{s.region}: <span className="text-bone">{it.region}</span></p>
-                  <div className="mt-6"><Button to={`/apply?xizmat=${x.id}`} className="w-full sm:w-auto">{s.cta}</Button></div>
+                  <div className="mt-6"><Button to={`/apply?xizmat=${x.id}${soha}`} className="w-full sm:w-auto">{s.cta}</Button></div>
                 </div>
               </div>
             );
           })}
-          <Link to="/apply?xizmat=unsure" hidden={open !== null}
+          <Link to={`/apply?xizmat=unsure${soha}`} hidden={open !== null}
             className="border border-dashed border-line-strong p-4 text-left transition-colors hover:border-bone/50 sm:p-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:not-[[hidden]]:flex lg:flex-col lg:items-start lg:justify-center lg:p-10">
             <span className="block text-[1.15rem] font-semibold lg:text-[1.6rem]">{s.unsure.name}</span>
             <span className="mt-1 block text-mist">{s.unsure.short}</span>

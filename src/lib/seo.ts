@@ -1,6 +1,7 @@
 import { dictionaries, pageDictionaries, langPrefix } from '../i18n';
 import type { Lang } from '../i18n/types';
 import { CASES, EXPERTISE, SITE_URL } from '../data/site';
+import { industryAt } from '../content/industries';
 import { ARTICLES } from '../content/articles';
 
 export type Seo = { title: string; description: string; canonical: string; image?: string; /** Not a real page (404): keep it out of search results. */ noindex?: boolean };
@@ -65,6 +66,8 @@ export function seoFor(rawPath: string, lang: Lang): Seo {
       image: `${SITE_URL}/og-image.jpg`,
     };
   }
+  const ind = lang === 'uz' ? industryAt(path) : undefined;
+  if (ind) return { title: ind.seoTitle, description: ind.seoDescription, canonical };
   if (path === '/') return { title: t.meta.title, description: t.meta.description, canonical };
   if (path === '/work') return make(p.work.title, p.work.intro);
   if (path === '/expertise') return make(p.expertise.title, p.expertise.intro);

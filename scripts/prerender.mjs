@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 
-const { render, renderAvtosalon, renderQurilish, renderIshlab, renderCard, renderAvazbek, seoFor, routes, uzOnlyRoutes = [], dictionaries } = await import(join(dist, 'server', 'entry-server.js'));
+const { render, renderAvtosalon, renderQurilish, renderIshlab, renderCard, renderAvazbek, seoFor, structuredData, routes, uzOnlyRoutes = [], uzSiteRoutes = [], dictionaries } = await import(join(dist, 'server', 'entry-server.js'));
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const LANGS = ['uz', 'ru', 'en'];
@@ -44,7 +44,7 @@ function page(route, lang, { uzOnly = false } = {}) {
     .replace(/<link rel="canonical"[^>]*>\s*/, seo.noindex ? '' : `<link rel="canonical" href="${seo.canonical}" />\n    `)
     .replace(/<link rel="alternate"[^>]*>\s*/g, '')
     .replace(/<meta property="og:locale(:alternate)?"[^>]*>\s*/g, '')
-    .replace('</head>', `  ${alternates}\n    ${ogLocale}\n  </head>`)
+    .replace('</head>', () => `  ${alternates}\n    ${ogLocale}\n${seo.noindex ? '' : `    <script type="application/ld+json">${structuredData(route, lang)}</script>\n`}  </head>`)
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeHtml(seo.title)}" />`)
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${escapeHtml(seo.description)}" />`)
     .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${seo.canonical}" />`)
@@ -65,6 +65,14 @@ for (const lang of LANGS) {
     writeFileSync(out, page(route, lang));
     count += 1;
   }
+}
+
+// Uzbek-only pages of the main site (industry pages): one language, no hreflang siblings.
+for (const route of uzSiteRoutes) {
+  const out = join(dist, route.slice(1), 'index.html');
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, page(route, 'uz', { uzOnly: true }));
+  count += 1;
 }
 
 // Standalone Uzbek-only landing (/avtosalon): own template + client bundle, no /ru or /en copies.
@@ -154,8 +162,9 @@ if (uzOnlyRoutes.includes('/avazbek') && renderAvazbek) {
 writeFileSync(join(dist, '404.html'), page('/404', 'uz'));
 
 // sitemap
-const urls = LANGS.flatMap((l) => routes.map((r) => urlFor(l, r)))
-  .concat(uzOnlyRoutes.map((r) => `${SITE}${r}`));
+// Only canonical addresses: the /ru and /en copies of an Uzbek article point to the Uzbek page, so they are not listed.
+const urls = LANGS.flatMap((l) => routes.filter((r) => seoFor(r, l).canonical === urlFor(l, r)).map((r) => urlFor(l, r)))
+  .concat([...uzSiteRoutes, ...uzOnlyRoutes].map((r) => `${SITE}${r}`));
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

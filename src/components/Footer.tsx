@@ -1,10 +1,11 @@
 import { useLang } from '../i18n';
 import { CONTACT, SIGNATURE } from '../data/site';
 import { Link } from 'react-router-dom';
+import { INDUSTRIES } from '../content/industries';
 import { Logo } from './Logo';
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const nav = [
     { to: '/expertise', label: t.nav.expertise }, { to: '/work', label: t.nav.work },
     { to: '/process', label: t.nav.process }, { to: '/about', label: t.nav.about },
@@ -34,16 +35,23 @@ export function Footer() {
             </ul>
           </div>
           <div className="md:col-span-2">
+            {/* The industry pages exist in Uzbek only. The first three are separate builds, so they are ordinary links. */}
+            {lang === 'uz' && (
+              <>
+                <p className="eyebrow">Sohalar</p>
+                <ul className="mt-5 mb-9 space-y-2.5">
+                  {INDUSTRIES.map((x) => <li key={x.path}><Link className={linkCls} to={x.path}>{x.name}</Link></li>)}
+                  {[['/ishlab-chiqarish', 'Ishlab chiqarish'], ['/qurilish', 'Qurilish'], ['/avtosalon', 'Avtosalon']].map(([href, name]) => <li key={href}><a className={linkCls} href={href}>{name}</a></li>)}
+                </ul>
+              </>
+            )}
             <p className="eyebrow">{t.footer.legalLabel}</p>
             <ul className="mt-5 space-y-2.5"><li><Link className={linkCls} to="/privacy">{t.footer.privacy}</Link></li></ul>
           </div>
         </div>
 
-        <p aria-hidden className="pointer-events-none text-bone/[0.05] mt-20 select-none whitespace-nowrap text-center text-[24vw] font-bold leading-[0.75] tracking-[-0.07em] lg:mt-20">
-          FAZO
-        </p>
 
-        <div className="flex flex-col justify-between gap-3 border-t border-line py-6 text-[0.95rem] text-ash sm:flex-row">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-line py-6 text-[0.95rem] text-ash sm:flex-row">
           <span>{t.footer.rights}</span>
           <span>{t.footer.location}</span>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="tap text-left hover:text-bone sm:text-right">{t.footer.top} ↑</button>
