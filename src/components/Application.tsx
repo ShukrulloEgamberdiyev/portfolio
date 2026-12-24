@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLang } from '../i18n';
 import type { Option } from '../i18n/types';
 import { CONTACT, SECTION_IDS, SERVICES, usd } from '../data/site';
@@ -57,6 +57,7 @@ export function Application() {
   const a = t.apply;
   const sv = t.services;
   const reduce = useReducedMotion();
+  const [, setParams] = useSearchParams();
   const [step, setStep] = useState(0);
   const [data, setData] = useState<ApplyData>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -84,6 +85,8 @@ export function Application() {
       const draft = cleanDraft(saved?.data);
       draft.industry = cleanDraft({ industry: query.get('soha') }).industry ?? draft.industry;
       if (isServiceId(linked) && linked !== draft.service) { draft.service = linked; draft.priceFit = undefined; }
+      // The link has done its work: left in the address, it would undo a later choice on reload or in another language.
+      if (linked !== null) setParams((q) => { q.delete('xizmat'); return q; }, { replace: true });
       setData(draft);
       if (typeof saved?.id === 'string') submissionId.current = saved.id;
       // Never past a step that still misses an answer.
@@ -92,7 +95,7 @@ export function Application() {
       setStep(Math.min(wanted, firstGap));
     } catch { /* storage unavailable */ }
     hydrated.current = true;
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const saveDraft = () => { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ data, step, id: submissionId.current })); } catch { /* storage unavailable */ } };
   useEffect(() => { if (hydrated.current && status !== 'done') saveDraft(); }, [data, step, status]); // eslint-disable-line react-hooks/exhaustive-deps
 
