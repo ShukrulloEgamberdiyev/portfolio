@@ -127,6 +127,33 @@ test('site: wrong workbook or failed append never reports success', () => {
     assert.equal(r.siteRows().length, 0);
   }
 });
+const site2 = { token: 'fazo-2026-maxfiy', elapsed: '5000', formVersion: '2', submissionId: 'SA-MUH60GB09-A1B2C3D4E5', name: 'Test', phone: '+998 90 123 45 67', contact: '+998 90 123 45 67', service: 'Targeting', priceFit: 'Ha, mos', industry: 'Mebel', region: 'Samarqand viloyati', contactTime: 'Ertalab (9:00–12:00)', budget: '$200 dan' };
+test('site v2: the short form is stored with its own columns; a missing answer or a bad phone is refused', () => {
+  const r = receiver();
+  assert.equal(r.send(site2).saved, true);
+  const h = r.siteHeader(); const row = r.siteRows()[0];
+  for (const [k, v] of [['Xizmat', 'Targeting'], ['Narx mosligi', 'Ha, mos'], ['Hudud', 'Samarqand viloyati'], ['Qulay aloqa vaqti', 'Ertalab (9:00–12:00)']]) assert.equal(row[h.indexOf(k)], v, k);
+  for (const k of ['service', 'priceFit', 'region', 'contactTime', 'phone']) assert.equal(r.send({ ...site2, submissionId: 'SA-MUH60GB10-A1B2C3D4E5', [k]: '' }).ok, false, k);
+  assert.deepEqual([r.send({ ...site2, submissionId: 'SA-MUH60GB10-A1B2C3D4E5', phone: '+998 90 1' }).field], ['phone']);
+  assert.equal(r.siteRows().length, 1);
+});
+test('site: the same id hours later (empty cache) is the same row; corrected answers replace the old ones', () => {
+  const r = receiver(); r.send(site2); r.cache.clear();
+  const again = r.send(site2);
+  assert.deepEqual([again.saved, again.duplicate, again.updated], [true, true, false]);
+  const fixed = r.send({ ...site2, region: 'Buxoro viloyati' });
+  assert.deepEqual([fixed.saved, fixed.updated, fixed.submissionId], [true, true, site2.submissionId]);
+  assert.equal(r.siteRows().length, 1);
+  assert.equal(r.siteRows()[0][r.siteHeader().indexOf('Hudud')], 'Buxoro viloyati');
+});
+test('a lead that waited in a queue keeps the time it was sent; a wrong clock is not believed', () => {
+  const r = receiver();
+  const sent = new Date(Date.now() - 5 * 3600_000).toISOString();
+  r.send({ ...site2, submittedAt: sent });
+  assert.equal(r.siteRows()[0][0].toISOString(), sent);
+  r.send({ ...site2, submissionId: 'SA-MUH60GB11-A1B2C3D4E5', name: 'B', submittedAt: '2099-01-01T00:00:00Z' });
+  assert.ok(Math.abs(r.siteRows()[1][0].getTime() - Date.now()) < 5000);
+});
 test('health check answer is not an application confirmation', () => {
   const res = receiver().get();
   assert.equal(res.ok, true);
@@ -378,7 +405,7 @@ test('site: existing columns stay in place, the new attribution columns and Ariz
   assert.equal(r.send({ ...site, submissionId: id, utm_medium: 'paid', utm_content: 'reel', utm_term: 'k', fbclid: 'FB', referrer: 'https://l.instagram.com/', utm_source: 'facebook' }).saved, true);
   const h = r.siteHeader(); const row = r.siteRows()[0];
   assert.deepEqual(h.slice(0, 18).at(-1), 'Holat');
-  assert.deepEqual(h.slice(18), ['UTM medium', 'UTM content', 'UTM term', 'fbclid', 'Referrer', 'Ariza ID']);
+  assert.deepEqual(h.slice(18), ['UTM medium', 'UTM content', 'UTM term', 'fbclid', 'Referrer', 'Ariza ID', 'Xizmat', 'Narx mosligi', 'Hudud', 'Qulay aloqa vaqti']);
   assert.equal(row[h.indexOf('Holat')], 'Yangi');
   assert.equal(row[h.indexOf('UTM source')], 'facebook');
   for (const [k, v] of [['UTM medium', 'paid'], ['UTM content', 'reel'], ['UTM term', 'k'], ['fbclid', 'FB'], ['Referrer', 'https://l.instagram.com/'], ['Ariza ID', id]]) assert.equal(row[h.indexOf(k)], v, k);

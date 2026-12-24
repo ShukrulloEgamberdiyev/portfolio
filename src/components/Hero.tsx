@@ -63,7 +63,7 @@ export function Hero() {
           </p>
           <div className="rise lg:col-span-7 lg:justify-self-end" style={riseStyle(1.05, 20, 1)}>
             <div className="flex flex-wrap items-center gap-3">
-              <Button href={`#${SECTION_IDS.apply}`} onClick={(e) => onAnchorClick(e as React.MouseEvent<HTMLAnchorElement>, SECTION_IDS.apply)}>{t.hero.ctaPrimary}</Button>
+              <Button to="/apply">{t.hero.ctaPrimary}</Button>
               <Button variant="ghost" arrow={false} href={`#${SECTION_IDS.work}`} onClick={(e) => onAnchorClick(e as React.MouseEvent<HTMLAnchorElement>, SECTION_IDS.work)}>{t.hero.ctaSecondary}</Button>
             </div>
             <p className="mt-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ash">

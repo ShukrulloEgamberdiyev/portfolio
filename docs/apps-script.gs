@@ -53,8 +53,16 @@ const COLUMNS = [
   ['fbclid', 'fbclid'],
   ['referrer', 'Referrer'],
   ['submissionId', 'Ariza ID'],
+  ['service', 'Xizmat'],
+  ['priceFit', 'Narx mosligi'],
+  ['region', 'Hudud'],
+  ['contactTime', 'Qulay aloqa vaqti'],
 ];
 const SITE_STATUS_HEADER = 'Holat';
+/* Yangi (3 qadamli) forma: formVersion = '2'. Eski sahifa ochiq qolgan bo‘lsa, eski ro‘yxat ishlaydi. */
+const SITE_REQUIRED_V2 = ['name', 'phone', 'service', 'priceFit', 'industry', 'region', 'contactTime'];
+/* Bir xil Ariza ID boshqa javoblar bilan qayta kelsa, shu qator tuzatiladi (ikkinchi lid ochilmaydi). */
+const SITE_EDITABLE = ['name', 'company', 'website', 'industry', 'revenue', 'spend', 'budget', 'problem', 'problemDetail', 'objective', 'decision', 'contact', 'service', 'priceFit', 'region', 'contactTime'];
 const SITE_REQUIRED = ['name', 'company', 'industry', 'revenue', 'spend', 'budget', 'problem', 'objective', 'decision', 'contact'];
 
 /* ───────── Avtosalon arizasi ───────── */
@@ -257,13 +265,22 @@ function isSpam(data) {
 /* ───────── Umumiy sayt formasi — xatti-harakat o‘zgarmagan ───────── */
 
 function handleSite(data) {
-  if (SITE_REQUIRED.some(function (key) { return typeof data[key] !== 'string' || !data[key].trim(); })) {
+  const required = data.formVersion === '2' ? SITE_REQUIRED_V2 : SITE_REQUIRED;
+  if (required.some(function (key) { return typeof data[key] !== 'string' || !data[key].trim(); })) {
     return out({ ok: false, error: 'invalid' });
   }
+  if (data.formVersion === '2' && !/^\+998\d{9}$/.test(data.phone.replace(/[\s()-]/g, ''))) return out({ ok: false, error: 'invalid', field: 'phone' });
   let lock;
   try {
     lock = LockService.getScriptLock();
     lock.waitLock(10000);
+    // Shu Ariza ID jadvalda bor: soatlar o‘tib qaytgan retry ham ikkinchi qator ochmaydi.
+    if (siteId(data)) {
+      const known = getSheetByConfig(SHEET_NAME, COLUMNS, SITE_STATUS_HEADER);
+      const knownHeader = ensureHeader(known, COLUMNS, SITE_STATUS_HEADER);
+      const row = findRowById(known, knownHeader, data.submissionId);
+      if (row) return out({ ok: true, saved: true, duplicate: true, updated: correctSiteRow(known, knownHeader, row, data), submissionId: siteId(data) });
+    }
     const cache = CacheService.getScriptCache();
     const fingerprint = COLUMNS.filter(function (c) { return c[0] !== 'submittedAt' && c[0] !== 'submissionId'; })
       .map(function (c) { return String(data[c[0]] || '').trim(); }).join('|');
@@ -292,6 +309,23 @@ function handleSite(data) {
   } finally {
     if (lock && lock.hasLock()) lock.releaseLock();
   }
+}
+
+/** Faqat o‘zgargan javoblarni yozadi; status va qo‘lda qo‘shilgan ustunlarga tegmaydi. true = nimadir tuzatildi. */
+function correctSiteRow(sheet, header, row, data) {
+  const values = sheet.getRange(row, 1, 1, header.length).getValues()[0];
+  let changed = false;
+  COLUMNS.forEach(function (c) {
+    if (SITE_EDITABLE.indexOf(c[0]) < 0 || typeof data[c[0]] !== 'string') return;
+    const i = header.indexOf(c[1]);
+    const next = clean(data[c[0]]);
+    // Sheets matn belgisi (') ni qaytarmaydi, shuning uchun usiz ham solishtiriladi.
+    if (i < 0 || String(values[i]) === next || String(values[i]) === next.replace(/^'/, '')) return;
+    sheet.getRange(row, i + 1, 1, 1).setValues([[next]]);
+    changed = true;
+  });
+  if (changed) SpreadsheetApp.flush();
+  return changed;
 }
 
 /** Umumiy forma ID'si faqat javobda qaytariladi (brauzer aynan o‘z so‘roviga javob kelganini tekshiradi). */
@@ -682,9 +716,16 @@ function findRowById(sheet, header, id) {
 /** Sarlavha nomi bo‘yicha yozadi. Lead status serverda "Yangi" qilib qo‘yiladi. */
 function appendMapped(sheet, header, columns, statusHeader, data) {
   const byHeader = {};
-  columns.forEach(function (c) { byHeader[c[1]] = c[0] === 'submittedAt' ? new Date() : clean(data[c[0]]); });
+  columns.forEach(function (c) { byHeader[c[1]] = c[0] === 'submittedAt' ? sentAt(data) : clean(data[c[0]]); });
   byHeader[statusHeader] = 'Yangi';
   sheet.appendRow(header.map(function (h) { return Object.prototype.hasOwnProperty.call(byHeader, h) ? byHeader[h] : ''; }));
+}
+
+/** Ariza yuborilgan vaqt: navbatdan kechikib kelgan lid ham o‘z sanasi bilan yoziladi. Kelajak yoki 30 kundan eski vaqtga ishonilmaydi. */
+function sentAt(data) {
+  const now = Date.now();
+  const t = Date.parse(typeof data.submittedAt === 'string' ? data.submittedAt : '');
+  return isFinite(t) && t <= now && t > now - 30 * 86400000 ? new Date(t) : new Date(now);
 }
 
 /** Uzunlikni cheklaydi va formula injection'ning oldini oladi (=, +, -, @ bilan boshlansa — matn sifatida). */

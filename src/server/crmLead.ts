@@ -20,7 +20,7 @@ const FORMS: Record<string, { prefix: string; service: string }> = {
 const LABELS: Record<string, string> = {
   company: 'Kompaniya', business: 'Biznes', dealer: 'Avtosalon nomi', product: 'Mahsulot', industry: 'Soha', region: 'Hudud',
   website: 'Sayt', link: 'Havola', instagram: 'Instagram', telegram: 'Telegram', contact: 'Aloqa', position: 'Lavozim',
-  need: 'Nima kerak', experience: 'Reklama tajribasi', currentSpend: 'Hozirgi reklama xarajati', readyBudget: 'Tayyor budjet',
+  service: 'Xizmat', priceFit: 'Narx mosligi', need: 'Nima kerak', experience: 'Reklama tajribasi', currentSpend: 'Hozirgi reklama xarajati', readyBudget: 'Tayyor budjet',
   revenue: 'Oylik daromad', spend: 'Reklama xarajati', budget: 'Budjet', channel: 'Sotuv kanali', stage: 'Loyiha bosqichi',
   problem: 'Asosiy muammo', problemDetail: 'Muammo — izoh', problemOther: 'Muammo — izoh', objective: 'Maqsad', decision: 'Qaror qabul qiluvchi',
   carTypes: 'Avtomobil turi', branches: 'Filiallar soni', stock: 'Ombordagi avtomobillar', marketingOwner: 'Marketing kimda', targetStatus: 'Target holati',
@@ -53,14 +53,14 @@ export function toCrmLead(p: Flat) {
   return {
     submissionId: id,
     form: p.formType || 'umumiy',
-    service: form.service,
+    service: p.service?.trim().slice(0, 120) || form.service,
     name: p.name?.trim() || undefined,
     phone: phone || undefined,
     submittedAt: Number.isNaN(Date.parse(p.submittedAt ?? '')) ? undefined : new Date(p.submittedAt).toISOString(),
     landingUrl: p.page || undefined,
     referrer: p.referrer || undefined,
     utm: Object.fromEntries(UTM.filter((k) => p[k]).map((k) => [k, p[k]])),
-    answers: Object.keys(LABELS).filter((k) => p[k]?.trim()).map((k) => ({ key: k, question: LABELS[k], value: p[k].trim().slice(0, 3000) })),
+    answers: Object.keys(LABELS).filter((k) => p[k]?.trim() && p[k].trim() !== '—').map((k) => ({ key: k, question: LABELS[k], value: p[k].trim().slice(0, 3000) })),
     ...(id.startsWith('TEST-') ? { test: true } : {}),
   };
 }

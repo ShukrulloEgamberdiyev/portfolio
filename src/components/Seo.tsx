@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { seoFor } from '../lib/seo';
+import { track } from '../lib/tracking';
 
 const OG_LOCALE = { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' } as const;
 
@@ -38,6 +39,11 @@ export function Seo() {
 /** Scrolls to the top on route change (anchor links handle their own scrolling). */
 export function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; } // the browser restores or anchors the first view; the pixel already counted it
+    window.scrollTo(0, 0);
+    track('PageView');
+  }, [pathname]);
   return null;
 }

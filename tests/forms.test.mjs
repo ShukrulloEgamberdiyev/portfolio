@@ -34,16 +34,6 @@ test('phone: incomplete, empty and impossible numbers are rejected with a reason
   assert.notEqual(phone.phoneError('012345678'), '');
 });
 
-/* The general application: "Telefon yoki Telegram". */
-test('contact: full phone numbers and @usernames pass; bare words and cut numbers do not', async () => {
-  const src = await readFile(new URL('../src/lib/submit.ts', import.meta.url), 'utf8');
-  const body = src.slice(src.indexOf('export function isContact'), src.indexOf('/** Flattens the general application'));
-  const js = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
-  const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-  for (const ok of ['+998 90 123 45 67', '998901234567', '+7 900 123-45-67', '@fazo_digital', 't.me/fazo_digital', 'https://t.me/fazo_digital']) assert.equal(mod.isContact(ok), true, ok);
-  for (const bad of ['', 'salom', 'fazo_digital', '@abc', '+998 90 123 45', '+998 90 123 45 67 8', '12345', 'tel: yo‘q']) assert.equal(mod.isContact(bad), false, bad);
-});
-
 test('general form: only an explicit confirmation counts — the health-check answer is never a success', async () => {
   const src = await readFile(new URL('../src/lib/submit.ts', import.meta.url), 'utf8');
   const body = src.slice(src.indexOf('export function isSiteConfirmation'));

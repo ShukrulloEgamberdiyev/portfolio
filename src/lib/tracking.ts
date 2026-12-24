@@ -47,13 +47,16 @@ declare global { interface Window { fbq?: Fbq; _fbq?: Fbq } }
 export const PIXEL_ID = ((import.meta.env.VITE_META_PIXEL_ID as string | undefined) || '').trim();
 let initialised = false;
 
+/** Only the real site reports to Meta: previews, localhost and automated browsers never create conversions. */
+export const isLiveSite = (host: string, automated = false) => !automated && /^(www\.)?fazodigital\.uz$/.test(host);
+
 /** Loads the pixel once (only if configured) and records a PageView. Reuses an existing fbq if one is already on the page. */
 export function initPixel() {
   if (typeof window === 'undefined' || initialised) return;
   initialised = true;
   // A pixel installed elsewhere (e.g. index.html) already sends its own PageView — don't double it.
   if (window.fbq) return;
-  if (!/^\d{6,20}$/.test(PIXEL_ID)) return;
+  if (!/^\d{6,20}$/.test(PIXEL_ID) || !isLiveSite(window.location.hostname, navigator.webdriver)) return;
   const f = function (...args: unknown[]) {
     if (f.callMethod) f.callMethod(...args); else f.queue.push(args);
   } as Fbq;

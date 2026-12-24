@@ -7,6 +7,19 @@ export const CONTACT = {
   domain: 'fazodigital.uz',
 };
 
+/**
+ * Services and starting prices, USD per month (confirmed by the owner, 2026-12-24). The only place prices are written:
+ * they are shown after a visitor picks a service, never as one general minimum.
+ * `nationwide: false` = Tashkent city and region only. Names and details: t.services.items, same order.
+ */
+export const SERVICES = [
+  { id: 'targeting', price: 200, nationwide: true },
+  { id: 'smm-targeting', price: 1000, nationwide: false },
+  { id: 'full-marketing', price: 2000, nationwide: false },
+] as const;
+export type ServiceId = (typeof SERVICES)[number]['id'] | 'unsure';
+export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+
 export const STATS = { campaigns: 200, clients: 50, brands: 19 };
 
 /** Replace `logo` with an imported monochrome SVG when brand files are available. */
@@ -47,5 +60,5 @@ export const SIGNATURE = 'NATIJAGA ISHLAYMIZ. SIZ O‘SASIZ.';
 export const SITE_URL = 'https://www.fazodigital.uz';
 
 export const SECTION_IDS = {
-  expertise: 'expertise', work: 'work', process: 'process', about: 'about', insights: 'insights', apply: 'apply', contact: 'contact',
+  services: 'xizmatlar', expertise: 'expertise', work: 'work', process: 'process', about: 'about', insights: 'insights', apply: 'apply', contact: 'contact',
 } as const;

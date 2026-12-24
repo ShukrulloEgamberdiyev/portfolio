@@ -25,19 +25,6 @@ export function newSiteSubmissionId() {
   return `SA-${Date.now().toString(36).toUpperCase()}-${rand.toUpperCase()}`;
 }
 
-/**
- * "Telefon yoki Telegram": a phone number (9–15 digits; an Uzbek +998 number must be complete)
- * or a Telegram username written as @name or t.me/name. A bare word is not a way to reach someone.
- */
-export function isContact(value: string): boolean {
-  const s = value.trim();
-  if (/^(@|(https?:\/\/)?t\.me\/)[A-Za-z][A-Za-z0-9_]{4,31}\/?$/.test(s)) return true;
-  if (!/^\+?[\d\s().-]+$/.test(s)) return false;
-  const digits = s.replace(/\D/g, '');
-  if (digits.startsWith('998')) return digits.length === 12;
-  return digits.length >= 9 && digits.length <= 15;
-}
-
 /** Flattens the general application into the keys the Apps Script expects for the "Sayt arizalari" tab. */
 export function buildSitePayload(data: Application, lang: string, guard: { hp: string; elapsed: number }, submissionId: string): Record<string, string> {
   // Session attribution: the campaign that brought the visitor, even if they opened other pages before applying.

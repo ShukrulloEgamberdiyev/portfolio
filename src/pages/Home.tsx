@@ -8,8 +8,7 @@ import { SelectedWork } from '../components/SelectedWork';
 import { WhyFazo } from '../components/WhyFazo';
 import { Process } from '../components/Process';
 import { Insights } from '../components/Insights';
-import { Engagement } from '../components/Engagement';
-import { Application } from '../components/Application';
+import { Services } from '../components/Services';
 import { FinalCTA } from '../components/FinalCTA';
 
 export default function Home() {
@@ -17,6 +16,7 @@ export default function Home() {
     <>
       <Hero />
       <AuthorityStrip />
+      <Services />
       <ClientMarquee />
       <Problem />
       <GrowthSystem />
@@ -25,8 +25,6 @@ export default function Home() {
       <WhyFazo />
       <Process />
       <Insights />
-      <Engagement />
-      <Application />
       <FinalCTA />
     </>
   );
