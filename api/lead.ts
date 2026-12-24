@@ -1,5 +1,7 @@
-// Vercel Function: /api/lead — bitta arizani qabul qiladi: avval CRM navbatiga, u ishlamasa to‘g‘ridan-to‘g‘ri Google jadvalga.
+// Vercel Function: /api/lead — arizani saytning o‘z navbatiga saqlaydi va javobdan keyin CRM/Google’ga yetkazadi.
+import { waitUntil } from '@vercel/functions';
 import { handleLead } from '../src/server/lead.js';
+import { leadStore } from '../src/server/leadDb.js';
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -7,5 +9,5 @@ declare const process: { env: Record<string, string | undefined> };
 export const maxDuration = 60;
 
 export function POST(request: Request): Promise<Response> {
-  return handleLead(request, { CRM_LEADS_URL: process.env.CRM_LEADS_URL, CRM_LEADS_SECRET: process.env.CRM_LEADS_SECRET });
+  return handleLead(request, process.env, { store: leadStore(process.env.LEAD_QUEUE_DATABASE_URL), after: waitUntil });
 }

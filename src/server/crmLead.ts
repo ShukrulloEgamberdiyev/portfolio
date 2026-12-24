@@ -57,6 +57,7 @@ export function toCrmLead(p: Flat) {
     name: p.name?.trim() || undefined,
     phone: phone || undefined,
     submittedAt: Number.isNaN(Date.parse(p.submittedAt ?? '')) ? undefined : new Date(p.submittedAt).toISOString(),
+    sentAt: Number(p.sentAt) > 0 ? Math.round(Number(p.sentAt)) : undefined,
     landingUrl: p.page || undefined,
     referrer: p.referrer || undefined,
     utm: Object.fromEntries(UTM.filter((k) => p[k]).map((k) => [k, p[k]])),
@@ -92,13 +93,18 @@ export async function checkApplication(request: Request): Promise<Flat | Respons
   return p;
 }
 
-type Sent = { ok: boolean; status: number; duplicate: boolean; updated: boolean };
+/** Tashrifchi belgisi: IP o‘zi hech qayerga yuborilmaydi va saqlanmaydi. */
+export async function clientOf(request: Request, secret: string) {
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  return (await hmac(secret, `ip:${ip}`)).slice(0, 32);
+}
+
+type Sent = { ok: boolean; status: number; duplicate: boolean; updated: boolean; fingerprint?: string };
 /** Imzolab CRM’ga yuboradi. ok = CRM aynan shu ariza ID’sini saqlaganini tasdiqladi; status 0 = javob kelmadi. */
-export async function postSigned(request: Request, env: CrmEnv, lead: { submissionId: string; [k: string]: unknown }, fetchImpl: typeof fetch, timeoutMs: number): Promise<Sent> {
+export async function postSigned(client: string, env: CrmEnv, lead: { submissionId: string; [k: string]: unknown }, fetchImpl: typeof fetch, timeoutMs: number): Promise<Sent> {
   const secret = env.CRM_LEADS_SECRET ?? '';
   const body = JSON.stringify(lead);
   const ts = String(Date.now());
-  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
   try {
     const res = await fetchImpl(env.CRM_LEADS_URL ?? '', {
       method: 'POST',
@@ -106,15 +112,15 @@ export async function postSigned(request: Request, env: CrmEnv, lead: { submissi
         'Content-Type': 'application/json',
         'x-fazo-timestamp': ts,
         'x-fazo-signature': `sha256=${await hmac(secret, `${ts}.${body}`)}`,
-        'x-fazo-client': (await hmac(secret, `ip:${ip}`)).slice(0, 32), // IP o‘zi yuborilmaydi
+        'x-fazo-client': client,
       },
       body,
       signal: AbortSignal.timeout(timeoutMs),
     });
-    const r = (await res.json().catch(() => null)) as { ok?: boolean; submissionId?: string; duplicate?: boolean; updated?: boolean } | null;
+    const r = (await res.json().catch(() => null)) as { ok?: boolean; submissionId?: string; duplicate?: boolean; updated?: boolean; fingerprint?: unknown } | null;
     const ok = res.ok && r?.ok === true && r.submissionId === lead.submissionId;
     if (!ok) console.error('[crm lead] not accepted', res.status);
-    return { ok, status: res.status, duplicate: r?.duplicate === true, updated: r?.updated === true };
+    return { ok, status: res.status, duplicate: r?.duplicate === true, updated: r?.updated === true, ...(typeof r?.fingerprint === 'string' && r.fingerprint ? { fingerprint: r.fingerprint } : {}) };
   } catch {
     console.error('[crm lead] unreachable');
     return { ok: false, status: 0, duplicate: false, updated: false };
@@ -131,7 +137,7 @@ export async function handleCrmLead(request: Request, env: CrmEnv, fetchImpl: ty
   if (p instanceof Response) return p;
   const lead = toCrmLead(p);
   if (!lead) return json(400, { ok: false, error: 'bad_form' });
-  const r = await postSigned(request, env, lead, fetchImpl, 12_000);
+  const r = await postSigned(await clientOf(request, env.CRM_LEADS_SECRET), env, lead, fetchImpl, 12_000);
   if (r.ok) return json(200, { ok: true, submissionId: lead.submissionId, duplicate: r.duplicate });
   if (r.status === 0) return json(504, { ok: false, error: 'crm_unreachable' });
   // 401 — kalit noto‘g‘ri sozlangan: ariza yo‘qolmasin, brauzer navbatida kutsin.

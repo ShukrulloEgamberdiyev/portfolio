@@ -20,7 +20,9 @@ test('explicit receiver acceptance succeeds and preserves the payload', async (t
     assert.equal(url, endpoint);
     assert.equal(options.method, 'POST');
     assert.equal(options.headers['Content-Type'], 'text/plain;charset=utf-8');
-    assert.deepEqual(JSON.parse(options.body), { name: 'Test', lang: 'uz' });
+    const { sentAt, ...sent } = JSON.parse(options.body);
+    assert.deepEqual(sent, { name: 'Test', lang: 'uz' });
+    assert.ok(Math.abs(Date.now() - Number(sentAt)) < 5000); // the moment of this press orders two versions of one application
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
   });
   await deliverApplication(endpoint, { name: 'Test', lang: 'uz' });

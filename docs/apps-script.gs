@@ -279,7 +279,7 @@ function handleSite(data) {
       const known = getSheetByConfig(SHEET_NAME, COLUMNS, SITE_STATUS_HEADER);
       const knownHeader = ensureHeader(known, COLUMNS, SITE_STATUS_HEADER);
       const row = findRowById(known, knownHeader, data.submissionId);
-      if (row) return out({ ok: true, saved: true, duplicate: true, updated: correctSiteRow(known, knownHeader, row, data), submissionId: siteId(data) });
+      if (row) return out({ ok: true, saved: true, duplicate: true, updated: !isOlder(data) && correctSiteRow(known, knownHeader, row, data), submissionId: siteId(data) });
     }
     const cache = CacheService.getScriptCache();
     const fingerprint = COLUMNS.filter(function (c) { return c[0] !== 'submittedAt' && c[0] !== 'submissionId'; })
@@ -293,6 +293,7 @@ function handleSite(data) {
 
     normalizeAttribution(data); // uzun UTM/sahifa manzili arizani rad etmaydi — qisqartiriladi
     if (!siteId(data)) data.submissionId = '';
+    isOlder(data);
     const sheet = getSheetByConfig(SHEET_NAME, COLUMNS, SITE_STATUS_HEADER);
     const header = ensureHeader(sheet, COLUMNS, SITE_STATUS_HEADER);
     const before = sheet.getLastRow();
@@ -363,6 +364,7 @@ function handleAvtosalon(data) {
       return out({ ok: false, error: 'contact_rate_limited' });
     }
 
+    isOlder(data);
     data.correctedAt = '';
     data.corrections = '0';
     appendMapped(sheet, header, AVTOSALON_COLUMNS, AVTOSALON_STATUS_HEADER, data);
@@ -471,6 +473,7 @@ function handleQurilish(data) {
     const contactCount = Number(cache.get(contactKey) || 0);
     if (contactCount >= LIMITS.qurilish.perContact) return out({ ok: false, error: 'contact_rate_limited' });
 
+    isOlder(data);
     data.correctedAt = '';
     data.corrections = '0';
     appendMapped(sheet, header, QURILISH_COLUMNS, AVTOSALON_STATUS_HEADER, data);
@@ -555,6 +558,7 @@ function handleIshlab(data) {
     const contactCount = Number(cache.get(contactKey) || 0);
     if (contactCount >= LIMITS.ishlab.perContact) return out({ ok: false, error: 'contact_rate_limited' });
 
+    isOlder(data);
     data.correctedAt = '';
     data.corrections = '0';
     appendMapped(sheet, header, ISHLAB_COLUMNS, AVTOSALON_STATUS_HEADER, data);
@@ -584,6 +588,9 @@ function correctRow(sheet, header, row, columns, editable, data, fp) {
   while (values.length < width) values.push('');
   const fpCol = header.indexOf('Ma’lumot izi');
   if (readFp(values[fpCol]) === fp) return out({ ok: true, saved: true, duplicate: true, submissionId: data.submissionId, fingerprint: fp });
+
+  // Kechikib kelgan eski nusxa yangisini bosmaydi: javobda jadvalda turgan ma’lumotning izi qaytadi.
+  if (isOlder(data)) return out({ ok: true, saved: true, duplicate: true, submissionId: data.submissionId, fingerprint: readFp(values[fpCol]) });
 
   const countCol = header.indexOf('Tuzatishlar soni');
   const count = Number(values[countCol] || 0);
@@ -726,6 +733,20 @@ function sentAt(data) {
   const now = Date.now();
   const t = Date.parse(typeof data.submittedAt === 'string' ? data.submittedAt : '');
   return isFinite(t) && t <= now && t > now - 30 * 86400000 ? new Date(t) : new Date(now);
+}
+
+/**
+ * Bir arizaning ikki nusxasi teskari tartibda kelsa (sekin yozuv, qayta urinish), oxirgi bosilgani qoladi.
+ * sentAt — tugma bosilgan vaqt (ms). true = bundan yangirog‘i allaqachon yozilgan. Lock ichida chaqiriladi.
+ */
+function isOlder(data) {
+  const t = Number(data.sentAt) || 0;
+  if (!t || !data.submissionId) return false;
+  const cache = CacheService.getScriptCache();
+  const key = 'v_' + String(data.submissionId).slice(0, 40);
+  if (Number(cache.get(key) || 0) > t) return true;
+  cache.put(key, String(t), 21600);
+  return false;
 }
 
 /** Uzunlikni cheklaydi va formula injection'ning oldini oladi (=, +, -, @ bilan boshlansa — matn sifatida). */

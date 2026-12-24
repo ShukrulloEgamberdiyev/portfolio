@@ -411,3 +411,19 @@ test('site: existing columns stay in place, the new attribution columns and Ariz
   for (const [k, v] of [['UTM medium', 'paid'], ['UTM content', 'reel'], ['UTM term', 'k'], ['fbclid', 'FB'], ['Referrer', 'https://l.instagram.com/'], ['Ariza ID', id]]) assert.equal(row[h.indexOf(k)], v, k);
   assert.equal(row.length, h.length);
 });
+
+test('two versions of one application arrive in the wrong order: the later press stands, in every form', () => {
+  const r = receiver();
+  const id = 'AV-ORDER001-DEF4567890';
+  assert.equal(r.send(avto({ submissionId: id, sentAt: '2000', problem: 'Yangi javob matni' })).saved, true);
+  const late = r.send(avto({ submissionId: id, sentAt: '1000', problem: 'Eski javob matni' }));
+  assert.equal(late.updated, undefined);
+  assert.equal(late.fingerprint, r.fp(r.AV_EDITABLE, avto({ problem: 'Yangi javob matni' }))); // the proof names what the row holds
+  assert.equal(r.avtoRows().length, 1);
+  assert.ok(JSON.stringify(r.avtoRows()).includes('Yangi javob matni'));
+  assert.equal(r.send(avto({ submissionId: id, sentAt: '3000', problem: 'Uchinchi javob matni' })).updated, true);
+  const sa = { ...site, submissionId: 'SA-ORDER001-DEF4567890' };
+  r.send({ ...sa, sentAt: '2000', name: 'Yangi' });
+  assert.equal(r.send({ ...sa, sentAt: '1000', name: 'Eski' }).updated, false);
+  assert.ok(JSON.stringify(r.siteRows()).includes('Yangi') && !JSON.stringify(r.siteRows()).includes('Eski'));
+});

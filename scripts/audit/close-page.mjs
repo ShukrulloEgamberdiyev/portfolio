@@ -1,0 +1,20 @@
+// Chrome: ariza yuboriladi va sahifa darhol yopiladi (Playwright + lokal Postgres; CRM soxta, Google’ga so‘rov yo‘q).
+//   npm run build && node scripts/audit/close-page.mjs postgres://q@127.0.0.1:5432/postgres   (faqat lokal sinov bazasi)
+import assert from 'node:assert/strict'; import {createServer} from 'node:http'; import {createRequire} from 'node:module'; import {readFile} from 'node:fs/promises'; import pg from 'pg'; import {build} from 'vite'; import {mkdtemp,rm} from 'node:fs/promises';
+const {chromium}=createRequire(import.meta.url)('playwright');const url=process.argv[2];if(!/@(localhost|127\.0\.0\.1)[:/]/.test(url??''))throw new Error('faqat lokal sinov bazasi');
+const db=new pg.Client({connectionString:url});await db.connect();await db.query('drop table if exists site_lead_queue');
+const leads=[];const crm=createServer(async(q,s)=>{let b='';for await(const x of q)b+=x;await new Promise(r=>setTimeout(r,1500));const p=JSON.parse(b);leads.push(p);s.end(JSON.stringify({ok:true,submissionId:p.submissionId}))}).listen(0);await new Promise(r=>crm.once('listening',r));
+const dir=await mkdtemp(process.cwd()+'/node_modules/.close-');await build({logLevel:'error',configFile:false,publicDir:false,build:{ssr:'api/lead.ts',outDir:dir,rollupOptions:{output:{entryFileNames:'lead.mjs'}}}});
+Object.assign(process.env,{LEAD_QUEUE_DATABASE_URL:url,CRM_LEADS_URL:`http://127.0.0.1:${crm.address().port}/x`,CRM_LEADS_SECRET:'s'});
+const {POST}=await import(dir+'/lead.mjs');let got=0;
+const T={js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml',woff2:'font/woff2',json:'application/json'};
+const s=createServer(async(q,r)=>{const u=new URL(q.url,'http://x');if(u.pathname==='/api/lead'){got++;const b=[];for await(const x of q)b.push(x);const a=await POST(new Request('http://'+q.headers.host+q.url,{method:'POST',headers:q.headers,body:Buffer.concat(b)}));r.statusCode=a.status;r.setHeader('content-type','application/json');return r.end(await a.text())}
+ let f=u.pathname==='/'?'/index.html':u.pathname;if(!/\.\w+$/.test(f))f+='/index.html';try{const d=await readFile('dist'+f);r.setHeader('content-type',T[f.split('.').pop()]??'application/octet-stream');r.end(d)}catch{r.statusCode=404;r.end()}}).listen(0);await new Promise(r=>s.once('listening',r));const B=`http://127.0.0.1:${s.address().port}`;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+for(const close of [true,false]){const c=await b.newContext({viewport:{width:390,height:844}});let google=0;await c.route(u=>!u.href.startsWith(B),r=>{if(r.request().url().includes('script.google'))google++;return r.abort()});const p=await c.newPage();await p.goto(B+'/apply');await p.waitForTimeout(400);const sub='form button[type=submit]';
+ await p.locator('label',{hasText:'Targeting'}).first().click();await p.locator('label',{hasText:'Ha, mos'}).click();await p.click(sub);await p.locator('label',{hasText:'Mebel'}).click();await p.selectOption('#apply-region',{label:'Samarqand viloyati'}).catch(()=>{});await p.click(sub);
+ await p.fill('#apply-name',close?'Yopdi':'Kutdi');await p.locator('#apply-phone').pressSequentially('901234567');await p.locator('label',{hasText:'Ertalab'}).click();
+ await p.waitForTimeout(3500);const n=got;await p.click(sub);if(close){await p.waitForRequest('**/api/lead',{timeout:3000}).catch(()=>{});await p.close();}else await p.locator('text=Arizangiz qabul qilindi').waitFor({timeout:4000});
+ await new Promise(r=>setTimeout(r,2500));assert.equal(got,n+1);assert.equal(google,0);assert.equal(leads.at(-1).name,close?'Yopdi':'Kutdi');console.log('ok',close?'closed page: stored and delivered':'success only after storing, no Google request from the browser');await c.close()}
+const rows=(await db.query('select status,payload from site_lead_queue')).rows;assert.deepEqual(rows,[{status:'done',payload:null},{status:'done',payload:null}]);
+await b.close();s.close();crm.close();await db.end();await rm(dir,{recursive:true});process.exit(0);
