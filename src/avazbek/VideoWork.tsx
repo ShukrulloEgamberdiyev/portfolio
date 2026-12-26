@@ -27,7 +27,7 @@ const layout = [
   'col-span-2 lg:col-span-4 lg:col-start-2 lg:row-span-2',
   'lg:col-span-3 lg:col-start-7 lg:mt-24',
   'lg:col-span-3 lg:col-start-10',
-  'col-span-2 mx-auto w-[min(100%,340px)] lg:col-span-3 lg:col-start-8 lg:-mt-24 lg:w-auto',
+  'col-span-2 mx-auto w-[min(100%,340px)] lg:col-span-3 lg:col-start-10 lg:mx-0 lg:mt-8 lg:w-full',
 ];
 
 export default function VideoWork() {
@@ -67,6 +67,31 @@ export default function VideoWork() {
     stopVideo();
     setActive((a) => (a === null ? a : (a + dir + videos.length) % videos.length));
   }, []);
+
+  // boshqa bo'limlardagi video kartochkalar (masalan, Portfolio orbitasi) shu modalni ochadi
+  useEffect(() => {
+    const onPlay = (e: Event) => {
+      const i = (e as CustomEvent<number>).detail;
+      if (typeof i !== 'number' || !videos[i]) return;
+      lastTrigger.current = document.activeElement as HTMLElement | null;
+      setActive(i);
+    };
+    window.addEventListener('avz:play', onPlay);
+    return () => window.removeEventListener('avz:play', onPlay);
+  }, []);
+
+  // ovozli autoplay bloklansa (iPhone, ba'zi brauzerlar) — ovozsiz boshlab, foydalanuvchiga qoldiramiz
+  useEffect(() => {
+    const el = videoRef.current;
+    if (active === null || !el) return;
+    const p = el.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        el.muted = true;
+        el.play().catch(() => {});
+      });
+    }
+  }, [active]);
 
   useEffect(() => {
     if (active === null) return;
@@ -163,9 +188,8 @@ export default function VideoWork() {
                 src={v.src}
                 poster={v.poster}
                 controls
-                autoPlay
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="block aspect-[9/16] max-h-[82svh] w-full object-contain"
               />
               <button

@@ -9,22 +9,22 @@ import { useScrollFx } from './motion';
  * Desktopda bo'lim scroll paytida "pin" bo'ladi va orbita scroll bilan aylanadi; mobilda pin yo'q, orbita kichikroq.
  */
 type Card =
-  | { kind: 'video'; src: string }
+  | { kind: 'video'; src: string; index: number }
   | { kind: 'logo'; src: string; name: string | null; scale: number }
   | { kind: 'photo'; src: string; pos: string };
 
 const cards: Card[] = [
-  { kind: 'video', src: videos[0].poster },
+  { kind: 'video', src: videos[0].poster, index: 0 },
   { kind: 'logo', src: brands[7].logo, name: brands[7].name, scale: brands[7].scale },
   { kind: 'photo', src: '/avazbek/images/corporate-960.jpg', pos: '50% 40%' },
   { kind: 'logo', src: brands[0].logo, name: brands[0].name, scale: brands[0].scale },
-  { kind: 'video', src: videos[1].poster },
+  { kind: 'video', src: videos[1].poster, index: 1 },
   { kind: 'logo', src: brands[16].logo, name: brands[16].name, scale: brands[16].scale },
-  { kind: 'video', src: videos[2].poster },
+  { kind: 'video', src: videos[2].poster, index: 2 },
   { kind: 'logo', src: brands[13].logo, name: brands[13].name, scale: brands[13].scale },
   { kind: 'photo', src: '/avazbek/images/office.jpg', pos: '50% 30%' },
   { kind: 'logo', src: brands[5].logo, name: brands[5].name, scale: brands[5].scale },
-  { kind: 'video', src: videos[3].poster },
+  { kind: 'video', src: videos[3].poster, index: 3 },
   { kind: 'logo', src: brands[11].logo, name: brands[11].name, scale: brands[11].scale },
 ];
 
@@ -134,17 +134,31 @@ export default function ProjectWorld() {
       {/* sahna */}
       <div
         ref={stageRef}
-        aria-hidden
         className="relative mx-auto h-[min(118vw,560px)] w-full [perspective:1700px] lg:absolute lg:inset-0 lg:h-auto"
       >
         {cards.map((c, i) => (
-          <span key={i} data-orbit-card className="absolute left-1/2 top-[58%] block will-change-transform" style={initial[i]}>
-            <CardFace c={c} />
-          </span>
+          c.kind === 'video' ? (
+            <button
+              key={i}
+              type="button"
+              data-orbit-card
+              data-cursor="Play"
+              aria-label={`${videos[c.index].title} — videoni ko‘rish`}
+              onClick={() => window.dispatchEvent(new CustomEvent('avz:play', { detail: c.index }))}
+              className="absolute left-1/2 top-[58%] block cursor-pointer rounded-[14px] will-change-transform"
+              style={initial[i]}
+            >
+              <CardFace c={c} />
+            </button>
+          ) : (
+            <span key={i} aria-hidden data-orbit-card className="pointer-events-none absolute left-1/2 top-[58%] block will-change-transform" style={initial[i]}>
+              <CardFace c={c} />
+            </span>
+          )
         ))}
 
         {/* markazdagi portret */}
-        <div data-world-person className="absolute bottom-0 left-1/2 z-[25] w-[min(52vw,300px)] -translate-x-1/2 lg:w-auto">
+        <div data-world-person aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 z-[25] w-[min(52vw,300px)] -translate-x-1/2 lg:w-auto">
           <img
             src="/avazbek/images/portrait-cutout.webp"
             alt=""
