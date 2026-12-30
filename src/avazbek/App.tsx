@@ -5,6 +5,7 @@ import ProjectWorld from './ProjectWorld';
 import VideoWork from './VideoWork';
 import Creative from './Creative';
 import Brands from './Brands';
+import Experience from './Experience';
 import Resume from './Resume';
 import About from './About';
 import Contact from './Contact';
@@ -38,6 +39,7 @@ export default function AvazbekApp() {
         <VideoWork />
         <Creative />
         <Brands />
+        <Experience />
         <Resume />
         <About />
         <Contact />

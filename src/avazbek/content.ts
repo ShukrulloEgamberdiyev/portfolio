@@ -29,6 +29,7 @@ export const contacts = {
 
 export const nav = [
   { label: "Portfolio", href: "#portfolio" },
+  { label: "Tajriba", href: "#experience" },
   { label: "Rezyume", href: "#resume" },
   { label: "Men haqimda", href: "#about" },
 ];
@@ -254,4 +255,62 @@ export const resume = {
 export const contact = {
   title: "Birga ishlaymizmi?",
   text: "Marketing, reklama yoki kontent bo‘yicha loyiha bo‘lsa, men bilan to‘g‘ridan-to‘g‘ri bog‘lanishingiz mumkin.",
+};
+
+/**
+ * Ish tajribasi — Shukrullo yuborgan matn asosida (2026-12-30). Yangisi birinchi.
+ * Raqamli natijalar berilmagan — qo'shilmasin.
+ */
+export const experience = {
+  title: "Tajriba",
+  text: "Agentliklarda SMM, kontent va kreativ marketing bo‘yicha ishlaganman.",
+  items: [
+    {
+      company: "Dora Agency",
+      role: "SMM Manager",
+      period: "Mart 2026 — Sentyabr 2026",
+      duration: "7 oy",
+      points: [
+        "Ijtimoiy tarmoqlarni yuritish va rivojlantirish.",
+        "Instagram va boshqa platformalar uchun kontent-rejalar tuzish.",
+        "Post, Stories va Reels uchun kreativ g‘oyalar ishlab chiqish.",
+        "Kontent strategiyasini shakllantirish.",
+        "Auditoriya bilan muloqot qilish va faollikni oshirish.",
+        "Kontent natijalarini tahlil qilish.",
+        "Dizayner, videograf va boshqa jamoa a’zolari bilan hamkorlik qilish.",
+        "Brendning ijtimoiy tarmoqlardagi imijini rivojlantirish.",
+      ],
+    },
+    {
+      company: "605 Agency",
+      role: "Kreativ marketing",
+      period: "May 2025 — Yanvar 2026",
+      duration: "9 oy",
+      points: [
+        "Kreativ marketing g‘oyalarini ishlab chiqish.",
+        "Reklama kampaniyalari uchun kreativ konsepsiyalar yaratish.",
+        "Ijtimoiy tarmoqlar uchun kontent g‘oyalarini tayyorlash.",
+        "Brend imijini rivojlantirishga qaratilgan loyihalarda ishtirok etish.",
+        "Marketing trendlarini tahlil qilish.",
+        "Jamoa bilan hamkorlikda kreativ loyihalarni amalga oshirish.",
+      ],
+    },
+    {
+      company: "Fargo Marketing Group",
+      role: "SMM Manager",
+      period: "Iyun 2025 — Noyabr 2025",
+      duration: "6 oy",
+      points: [
+        "Kompaniyaning ijtimoiy tarmoqlardagi sahifalarini yuritish va rivojlantirish.",
+        "Instagram, Telegram va boshqa platformalar uchun kontent strategiyasini ishlab chiqish.",
+        "Kontent-rejalar tuzish va ularning bajarilishini nazorat qilish.",
+        "Post, Stories va Reels uchun kreativ g‘oyalar ishlab chiqish.",
+        "Brend imijini shakllantirish va uning tanilishini oshirish.",
+        "Maqsadli auditoriyani o‘rganish va ular bilan samarali muloqot qilish.",
+        "Marketing va reklama kampaniyalarida ishtirok etish.",
+        "Kontent samaradorligini tahlil qilish va natijalarni yaxshilash.",
+        "Dizayner, videograf va marketing jamoasi bilan hamkorlik qilish.",
+      ],
+    },
+  ],
 };
