@@ -47,9 +47,20 @@ export default function Experience() {
                   <p className="t-small mt-1 text-graphite">{x.duration}</p>
                 </div>
                 <div className="min-w-0 lg:col-span-9">
-                  <h3 data-exp-name className="t-mega text-[clamp(2.5rem,1.4rem+5vw,6.5rem)] transition-colors duration-300 group-hover:text-accent">
-                    {x.company}
-                  </h3>
+                  <div data-exp-name className="flex items-center gap-4 sm:gap-6">
+                    <img
+                      src={x.logo}
+                      alt={`${x.company} logotipi`}
+                      width={512}
+                      height={512}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[clamp(3.25rem,2.2rem+4vw,6.5rem)] w-[clamp(3.25rem,2.2rem+4vw,6.5rem)] shrink-0 rounded-full shadow-[0_12px_30px_-14px_rgb(11_11_16/0.45)] ring-1 ring-ink/10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105"
+                    />
+                    <h3 className="t-mega min-w-0 text-[clamp(2.25rem,1.2rem+4.6vw,6.5rem)] transition-colors duration-300 group-hover:text-accent">
+                      {x.company}
+                    </h3>
+                  </div>
                   <p className="t-label mt-3 inline-flex rounded-full bg-ink px-3 py-1.5 text-paper">{x.role}</p>
                   <ul className="mt-8 grid gap-x-10 gap-y-3 sm:grid-cols-2">
                     {x.points.map((t) => (

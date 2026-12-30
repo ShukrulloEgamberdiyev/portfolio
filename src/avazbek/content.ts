@@ -267,6 +267,7 @@ export const experience = {
   items: [
     {
       company: "Dora Agency",
+      logo: "/avazbek/images/agencies/dora.webp",
       role: "SMM Manager",
       period: "Mart 2026 — Sentyabr 2026",
       duration: "7 oy",
@@ -283,6 +284,7 @@ export const experience = {
     },
     {
       company: "605 Agency",
+      logo: "/avazbek/images/agencies/605.webp",
       role: "Kreativ marketing",
       period: "May 2025 — Yanvar 2026",
       duration: "9 oy",
@@ -297,6 +299,7 @@ export const experience = {
     },
     {
       company: "Fargo Marketing Group",
+      logo: "/avazbek/images/agencies/fargo.webp",
       role: "SMM Manager",
       period: "Iyun 2025 — Noyabr 2025",
       duration: "6 oy",
